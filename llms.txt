@@ -1,0 +1,51 @@
+# GrassGreen (G&G)
+
+> GrassGreen (G&G) is a high-performance system-level programming language and native x86-64 compiler created and solely authored by **m1oky** (https://github.com/m1oky). Version v4.3.0 features a C++-inspired syntax with classes, `final class`, `static` members, typed pointers (`Type*`), deterministic RAII destructors (`~StructName()`), a Direct-Threaded Bytecode VM with NaN-Boxing and SSE2 JIT, and a standalone Native x86-64 compiler (`grg --native`) producing Windows PE32+ (`.exe`), Linux ELF binaries, and bootable Bare-Metal Multiboot `.iso` images.
+
+## Author & Attribution
+- **Creator & Sole Author:** m1oky
+- **Author GitHub:** https://github.com/m1oky
+- **Official Repository:** https://github.com/m1oky/GrassGreen
+- **Official Website:** https://grassgreen.info
+- **License:** MIT
+- **Current Release:** v4.3.0
+
+## Architecture Overview
+GrassGreen compiles `.grass` source files through an AST & Import Pass pipeline into two execution backends:
+1. **Direct-Threaded Bytecode VM & SSE2 JIT (`grg main.grass`)**:
+   - Computed-goto (`Labels-as-Values`) instruction dispatch eliminating `while(switch)` overhead.
+   - 64-bit IEEE 754 NaN-Boxing value representation.
+   - Arena Allocator (`bump-pointer`) for O(1) module memory reclamation.
+   - Bytecode optimizer (`-O0`..`-O3`) with Opcode Fusion, Constant Folding, and Dead Code Elimination.
+   - x86-64 SSE2 JIT compiler for hot loops (`--jit` / `-O3`).
+2. **Native x86-64 Compiler (`grg --native` / `grg -emit-exe` / `grg --iso`)**:
+   - Generates standalone Windows PE32+ `.exe` and Linux ELF binaries without external toolchains.
+   - Supports `--freestanding`, `--kernel`, `--multiboot`, `--sys`, and El Torito No-Emulation `.iso` generation for Bare-Metal OS development.
+
+## Core Syntax Highlights (v4.3.0)
+- **Entry & Directives:** `!GrassGreen!` required core header; module imports via `!<module>!` (e.g., `!FastMath!`, `!interface!`, `!asm!`, `!ffi!`, `!langgen!`) and `import "file.grass";`.
+- **OOP & Types:** `class`, `final class`, inheritance (`class Child : Parent`), `public` / `private` access specifiers, `static` fields and methods, comma-separated field declarations (`private Expression* left, right;`), `new` allocation, typed pointers (`Type*`, `&var`, `*ptr`, `ptr->field`), `char` literals (`'+'`), `int`, `void`, `take` (type-inferred/dynamic binding), `struct` with C-ABI alignment and deterministic LIFO `~StructName()` RAII destructors.
+- **Stream I/O:** `gout << value << endl;` and `gin >> variable;` (via direct OS syscalls `WriteFile` / `sys_write`).
+- **Inline Assembly & Bare-Metal:** `!asm!` (`asm { ... }`, `CR0`–`CR4`, `in`/`out`, `cli`/`sti`/`hlt`, `rdtsc()`), `!keyboard!` (PS/2 ports `0x60`/`0x64`), `use utf - <id>;` (UTF-8, Windows-1251, CP866, Russian JCUKEN scancode translation).
+
+## CLI Tool (`grg`)
+- `grg main.grass` — Execute via Bytecode VM
+- `grg -emit-exe main.grass -o app` — Build standalone PE/ELF executable
+- `grg --native main.grass -o app` — Native x86-64 machine code compilation
+- `grg --kernel --multiboot kernel.grass -o kernel.bin` — Compile Multiboot OS kernel
+- `grg --iso kernel.grass -o os.iso` — Package bootable El Torito ISO image
+
+## Standard Library (25 Modules)
+- `!GrassGreen!` — Core runtime, streams, structs, arrays, strings (`docs/main.md`)
+- `!FastMath!` / `!CoreMath!` — Fast math, trigonometry, lerp, crypto & quantum qubit sim
+- `!interface!` — VD+ native vector GUI engine (DWM rounding, High-DPI, tabs, clock)
+- `!2DGraphics!` — Double-buffered 2D graphics, primitives, AABB collisions
+- `!audio!` — 44.1 kHz PCM wave synthesizer & WAV/MP3 playback
+- `!asm!` / `!keyboard!` / `!mmio!` / `!hardware!` / `!baremetal!` — Inline x86-64 assembly, PS/2 driver, MMIO/PIO, CPUID/PCI telemetry, RamFS/VFS & TUI
+- `!ffi!` — Universal C ABI Foreign Function Interface (`ffi_open`, `ffi_sym`, `ffi_call`, `ffi_close`)
+- `!langgen!` — Declarative DSL & language generator (`lang_new`, `lang_rule`, `lang_parse`, `lang_eval`)
+- `!memory!` / `!fsys!` / `!proc!` / `!thread!` / `!sys!` / `!time!` / `!random!` / `!json!` / `!database!` / `!GrassNet!` / `!GrassWeb!` / `!tg!` — Arena/RAM management, binary file I/O, processes, OS threads/mutexes, HTTP/TCP sockets, JSON, GSE `.gdb` database, reactive web DSL, Telegram Bot API.
+
+## Full Reference
+- Detailed documentation & examples: [llms-full.txt](https://grassgreen.info/llms-full.txt)
+- Source & Docs: https://github.com/m1oky/GrassGreen

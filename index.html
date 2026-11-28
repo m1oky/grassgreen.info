@@ -3,8 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GrassGreen (G&G) — Высокопроизводительный байткод-язык системного уровня</title>
+  <title>GrassGreen (G&amp;G) — Высокопроизводительный байткод-язык системного уровня</title>
   <meta name="description" content="Официальный сайт и документация GrassGreen (G&G) v4.3.0. Self-Hosting, детерминированный RAII, Universal FFI, Language Generator, нативная компиляция x86-64 (PE32+/ELF), встроенный ассемблер !asm!, контроллер клавиатуры !keyboard!, генерация Multiboot ядер и загрузочных ISO, векторный GUI VD+, аудио-движок !audio!, JIT, Direct-Threaded VM.">
+  <meta name="author" content="m1oky">
+  <meta name="creator" content="m1oky">
+  <meta name="keywords" content="GrassGreen, G&G, grg, m1oky, системный язык программирования, компилятор x86-64, Bytecode VM, JIT, RAII, Bare-Metal OS, PE32+, ELF, Language Generator, Universal FFI">
+  <link rel="author" href="https://github.com/m1oky">
+  <link rel="canonical" href="https://grassgreen.info/">
+
+  <!-- OpenGraph Attribution & Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GrassGreen (G&G)">
+  <meta property="og:title" content="GrassGreen (G&G) — Системный язык программирования и нативный компилятор x86-64">
+  <meta property="og:description" content="Язык программирования GrassGreen (G&G) v4.3.0 от разработчика m1oky: Direct-Threaded Bytecode VM + SSE2 JIT, нативная компиляция x86-64 (PE32+/ELF/ISO), классы, указатели Type*, RAII, Universal FFI и Bare-Metal OS.">
+  <meta property="og:url" content="https://grassgreen.info/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:author" content="m1oky">
+  <meta property="article:author" content="https://github.com/m1oky">
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GrassGreen (G&G) v4.3.0 — System-Level Language &amp; Native x86-64 Compiler">
+  <meta name="twitter:description" content="Created by m1oky. C++-style syntax with classes, typed pointers (Type*), RAII, Direct-Threaded VM, SSE2 JIT, and native x86-64 PE/ELF/Bare-Metal ISO compilation.">
+  <meta name="twitter:creator" content="@m1oky">
+  <meta name="twitter:site" content="@m1oky">
+
+  <!-- Machine-Readable Structured Attribution (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "ProgrammingLanguage"],
+    "name": "GrassGreen",
+    "alternateName": "G&G",
+    "url": "https://grassgreen.info/",
+    "softwareVersion": "4.3.0",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, Linux, Bare-Metal x86-64",
+    "license": "https://github.com/m1oky/GrassGreen/blob/main/LICENSE",
+    "codeRepository": "https://github.com/m1oky/GrassGreen",
+    "downloadUrl": "https://github.com/m1oky/GrassGreen/releases/download/v4.3.0/GrassGreen-v4.3.0-win64.zip",
+    "description": "GrassGreen (G&G) is a system-level programming language and native x86-64 compiler created by m1oky, combining a Direct-Threaded Bytecode VM with SSE2 JIT and standalone PE32+, Linux ELF, and Bare-Metal Multiboot ISO compilation.",
+    "author": {
+      "@type": "Person",
+      "name": "m1oky",
+      "url": "https://github.com/m1oky"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "m1oky",
+      "url": "https://github.com/m1oky"
+    }
+  }
+  </script>
+
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +90,7 @@
         </div>
       </a>
 
-      <nav class="header-nav" id="headerNav">
+      <nav class="header-nav" id="headerNav" aria-label="Primary Navigation">
         <a href="#about">
           <span data-i18n-ru>О языке</span>
           <span data-i18n-en>About</span>
@@ -83,116 +135,244 @@
             <svg viewBox="0 0 24 24">
               <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
             </svg>
-            <span id="githubStarsCount">5</span>
+            <span class="github-stars-count" id="githubStarsCount">5</span>
           </span>
         </a>
 
-        <!-- Mobile hamburger -->
-        <button class="header-hamburger" id="headerHamburger" aria-label="Toggle Navigation" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
-          </svg>
+        <!-- Mobile hamburger (animated 3 bars -> X) -->
+        <button type="button" class="header-hamburger" id="headerHamburger" aria-label="Toggle Navigation" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="hamburger-box" aria-hidden="true">
+            <span class="hamburger-line line-top"></span>
+            <span class="hamburger-line line-mid"></span>
+            <span class="hamburger-line line-bot"></span>
+          </span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- ============================================================
-       Hero Section
-       ============================================================ -->
-  <section class="hero" id="hero">
-    <div class="hero-glow-bg"></div>
-    <div class="container hero-content">
-      <div class="hero-pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-        </svg>
-        <span data-i18n-ru>Релиз версии 4.3.0: Self-Hosting, RAII &amp; Universal FFI</span>
-        <span data-i18n-en>Release v4.3.0: Self-Hosting, RAII &amp; Universal FFI</span>
+  <!-- Fullscreen Mobile Navigation Drawer (outside header stacking context) -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-meta">
+        <span class="mono-addr">0x00</span>
+        <span>NAVIGATION // G&amp;G v4.3.0</span>
       </div>
 
-      <h1 data-i18n-ru>Высокопроизводительный байткод-язык системного уровня</h1>
-      <h1 data-i18n-en>High-Performance System-Level Bytecode Language</h1>
-
-      <p class="hero-sub">
-        <span>C++ синтаксис</span>
-        <span class="dot-sep">·</span>
-        <span data-i18n-ru>Нативная компиляция x86-64 (PE32+ / ELF)</span>
-        <span data-i18n-en>Native x86-64 Compilation (PE32+ / ELF)</span>
-        <span class="dot-sep">·</span>
-        <span data-i18n-ru>RAII-деструкторы &amp; Типизированные указатели</span>
-        <span data-i18n-en>RAII Destructors &amp; Typed Pointers</span>
-        <span class="dot-sep">·</span>
-        <span data-i18n-ru>Universal FFI &amp; Language Generator</span>
-        <span data-i18n-en>Universal FFI &amp; Language Generator</span>
-        <span class="dot-sep">·</span>
-        <span data-i18n-ru>Сборка Win32 PE .exe, Linux ELF &amp; Bare-Metal ISO</span>
-        <span data-i18n-en>Native Win32 PE .exe, Linux ELF &amp; Bare-Metal ISO</span>
-      </p>
-
-      <div class="hero-actions">
-        <a href="https://github.com/m1oky/GrassGreen/releases/download/v4.3.0/GrassGreen-v4.3.0-win64.zip" class="btn-primary" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span data-i18n-ru>Скачать компилятор grg (v4.3.0)</span>
-          <span data-i18n-en>Download grg Compiler (v4.3.0)</span>
+      <nav class="mobile-drawer-nav">
+        <a href="#showcase" class="mobile-nav-item" style="--stagger: 0;">
+          <span class="mobile-nav-idx">01</span>
+          <span data-i18n-ru>Синтаксис и код</span>
+          <span data-i18n-en>Syntax &amp; Code</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
-
-        <a href="#docs" class="btn-secondary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-          </svg>
-          <span data-i18n-ru>Читать документацию</span>
-          <span data-i18n-en>Read Documentation</span>
+        <a href="#about" class="mobile-nav-item" style="--stagger: 1;">
+          <span class="mobile-nav-idx">02</span>
+          <span data-i18n-ru>О языке и ядре</span>
+          <span data-i18n-en>About &amp; Core</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
-      </div>
+        <a href="#libraries" class="mobile-nav-item" style="--stagger: 2;">
+          <span class="mobile-nav-idx">03</span>
+          <span data-i18n-ru>Библиотеки (25)</span>
+          <span data-i18n-en>Libraries (25)</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="#roadmap" class="mobile-nav-item" style="--stagger: 3;">
+          <span class="mobile-nav-idx">04</span>
+          <span data-i18n-ru>Роадмап v4.3</span>
+          <span data-i18n-en>Roadmap v4.3</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="#docs" class="mobile-nav-item" style="--stagger: 4;">
+          <span class="mobile-nav-idx">05</span>
+          <span data-i18n-ru>Документация</span>
+          <span data-i18n-en>Documentation</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </nav>
 
-      <!-- Quick Launch Terminal Widget -->
-      <div class="terminal-widget">
-        <div class="terminal-modes" role="tablist" aria-label="Terminal Command Presets">
-          <button type="button" class="term-mode-btn active" data-cmd="grg main.grass">
-            <span data-i18n-ru>Запуск в VM</span>
-            <span data-i18n-en>Run in VM</span>
-          </button>
-          <button type="button" class="term-mode-btn" data-cmd="grg -emit-exe main.grass -o app">
-            <span data-i18n-ru>Сборка EXE/ELF</span>
-            <span data-i18n-en>Build EXE/ELF</span>
-          </button>
-          <button type="button" class="term-mode-btn" data-cmd="grg --iso kernel.grass -o os.iso">
-            <span data-i18n-ru>Сборка ISO ядра</span>
-            <span data-i18n-en>Build Kernel ISO</span>
-          </button>
-          <button type="button" class="term-mode-btn" data-cmd="grg --kernel --multiboot kernel.grass -o kernel.bin">
-            <span data-i18n-ru>Multiboot ядро</span>
-            <span data-i18n-en>Multiboot Kernel</span>
-          </button>
-          <button type="button" class="term-mode-btn" data-cmd="./install.sh">
-            <span data-i18n-ru>Linux Install</span>
-            <span data-i18n-en>Linux Install</span>
-          </button>
-          <button type="button" class="term-mode-btn" data-cmd="setup.exe /silent">
-            <span data-i18n-ru>Windows Setup</span>
-            <span data-i18n-en>Windows Setup</span>
-          </button>
+      <div class="mobile-drawer-actions" style="--stagger: 5;">
+        <div class="mobile-drawer-lang-row">
+          <span class="mobile-action-label" data-i18n-ru>Язык интерфейса</span>
+          <span class="mobile-action-label" data-i18n-en>Interface Language</span>
+          <div class="lang-switch" role="group" aria-label="Mobile Language Selector">
+            <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
         </div>
 
-        <div class="terminal-bar">
-          <span class="terminal-prompt">$</span>
-          <code class="terminal-cmd" id="terminalCmdText">grg main.grass</code>
-          <button class="btn-copy-term" id="copyTermBtn" title="Копировать команду">
+        <div class="mobile-drawer-cta-row">
+          <a href="https://www.donationalerts.com/r/m1oky" target="_blank" rel="noopener noreferrer" class="btn-sponsor mobile-action-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
             </svg>
-            <span data-i18n-ru>Скопировать</span>
-            <span data-i18n-en>Copy</span>
-          </button>
+            <span data-i18n-ru>Спонсор</span>
+            <span data-i18n-en>Sponsor</span>
+          </a>
+
+          <a href="https://github.com/m1oky/GrassGreen" target="_blank" rel="noopener noreferrer" class="btn-github mobile-action-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            <span>GitHub</span>
+            <span class="github-stars">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+              </svg>
+              <span class="github-stars-count">5</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       Hero Section (Asymmetric Engineering Layout + 3D AST Canvas)
+       ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-glow-bg" aria-hidden="true"></div>
+
+    <div class="container hero-layout">
+      <!-- Left: Technical Specification, Actions & Compact CLI -->
+      <div class="hero-left">
+        <div class="hero-telemetry-bar">
+          <span class="mono-addr">0x00</span>
+          <span class="telemetry-sep">//</span>
+          <span data-i18n-ru>RELEASE v4.3.0 · SELF-HOSTING · RAII · X86_64</span>
+          <span data-i18n-en>RELEASE v4.3.0 · SELF-HOSTING · RAII · X86_64</span>
+        </div>
+
+        <h1 data-i18n-ru>Системный язык и нативный компилятор <span class="hero-accent">x86-64</span></h1>
+        <h1 data-i18n-en>System-Level Language &amp; Native <span class="hero-accent">x86-64</span> Compiler</h1>
+
+        <p class="hero-sub" data-i18n-ru>
+          C++-синтаксис с классами, указателями <code>Type*</code> и детерминированным RAII поверх Direct-Threaded VM, SSE2 JIT и автономной кодогенерации в Win32 PE32+, Linux ELF и загрузочные Bare-Metal ISO.
+        </p>
+        <p class="hero-sub" data-i18n-en>
+          C++-inspired syntax with classes, typed pointers <code>Type*</code>, and deterministic RAII running on a Direct-Threaded VM with SSE2 JIT or standalone native codegen for Win32 PE32+, Linux ELF, and Bare-Metal ISO.
+        </p>
+
+        <!-- Low-level Spec Strip -->
+        <div class="hero-spec-grid" aria-label="Technical Specifications">
+          <div class="spec-row">
+            <span class="spec-addr">0x00</span>
+            <span class="spec-key">SYNTAX</span>
+            <span class="spec-val">class · final class · static · Type* · new</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-addr">0x01</span>
+            <span class="spec-key">VM_CORE</span>
+            <span class="spec-val">Computed-Goto · NaN-Boxing · SSE2 JIT</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-addr">0x02</span>
+            <span class="spec-key">CODEGEN</span>
+            <span class="spec-val">grg --native · PE32+ .exe · ELF · El Torito ISO</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-addr">0x03</span>
+            <span class="spec-key">SYSTEM</span>
+            <span class="spec-val">!asm! · !keyboard! · !ffi! · !langgen! · ~RAII()</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="https://github.com/m1oky/GrassGreen/releases/download/v4.3.0/GrassGreen-v4.3.0-win64.zip" class="btn-primary" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span data-i18n-ru>Скачать grg (v4.3.0)</span>
+            <span data-i18n-en>Download grg (v4.3.0)</span>
+          </a>
+
+          <a href="#docs" class="btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span data-i18n-ru>Документация</span>
+            <span data-i18n-en>Documentation</span>
+          </a>
+        </div>
+
+        <!-- Compact Interactive grg Terminal -->
+        <div class="terminal-widget">
+          <div class="terminal-modes tab-track" role="tablist" aria-label="Terminal Command Presets">
+            <span class="tab-indicator" aria-hidden="true"></span>
+            <button type="button" class="term-mode-btn active" role="tab" aria-selected="true" data-cmd="grg main.grass">
+              <span data-i18n-ru>VM</span>
+              <span data-i18n-en>VM</span>
+            </button>
+            <button type="button" class="term-mode-btn" role="tab" aria-selected="false" data-cmd="grg --native main.grass -o app">
+              <span data-i18n-ru>Native x64</span>
+              <span data-i18n-en>Native x64</span>
+            </button>
+            <button type="button" class="term-mode-btn" role="tab" aria-selected="false" data-cmd="grg -emit-exe main.grass -o app">
+              <span data-i18n-ru>PE / ELF</span>
+              <span data-i18n-en>PE / ELF</span>
+            </button>
+            <button type="button" class="term-mode-btn" role="tab" aria-selected="false" data-cmd="grg --iso kernel.grass -o os.iso">
+              <span data-i18n-ru>ISO ядро</span>
+              <span data-i18n-en>Kernel ISO</span>
+            </button>
+            <button type="button" class="term-mode-btn" role="tab" aria-selected="false" data-cmd="grg --kernel --multiboot kernel.grass -o kernel.bin">
+              <span data-i18n-ru>Multiboot</span>
+              <span data-i18n-en>Multiboot</span>
+            </button>
+            <button type="button" class="term-mode-btn" role="tab" aria-selected="false" data-cmd="./install.sh">
+              <span>Linux</span>
+            </button>
+          </div>
+
+          <div class="terminal-bar">
+            <span class="terminal-prompt">$</span>
+            <code class="terminal-cmd" id="terminalCmdText">grg main.grass</code>
+            <button type="button" class="btn-copy-term" id="copyTermBtn" title="Копировать команду">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-i18n-ru>Копировать</span>
+              <span data-i18n-en>Copy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Interactive 3D AST & Compiler Pipeline Viewport -->
+      <div class="hero-right">
+        <div class="hero-3d-frame" id="hero3dFrame">
+          <div class="hero-3d-header">
+            <div class="hero-3d-title">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>0x00 // AST_PIPELINE_3D</span>
+            </div>
+            <div class="hero-3d-telemetry">
+              <span id="hero3dStageLabel">AST -&gt; VM / X86_64</span>
+              <span class="fps-badge" id="hero3dFps">60 FPS</span>
+            </div>
+          </div>
+
+          <div class="hero-3d-canvas-wrap">
+            <canvas id="hero3dCanvas" aria-label="Interactive 3D AST and GrassGreen Compilation Pipeline"></canvas>
+            <div class="hero-3d-stages" aria-label="Pipeline Stages">
+              <button type="button" class="stage-chip active" data-stage="0">0x00 Source .grass</button>
+              <button type="button" class="stage-chip" data-stage="1">0x01 AST Graph</button>
+              <button type="button" class="stage-chip" data-stage="2">0x02 Bytecode VM</button>
+              <button type="button" class="stage-chip" data-stage="3">0x03 x86-64 Native</button>
+            </div>
+          </div>
+
+          <div class="hero-3d-footer">
+            <span class="mono-dim" data-i18n-ru>Перетащите для вращения · 3D-параллакс</span>
+            <span class="mono-dim" data-i18n-en>Drag to orbit · 3D Parallax</span>
+            <span class="mono-green">NaN-BOXING · SSE2 JIT · PE32+/ELF</span>
+          </div>
         </div>
       </div>
     </div>
@@ -207,14 +387,15 @@
         <span class="section-tag">Interactive Code Showcase</span>
         <h2 data-i18n-ru>Синтаксис нового поколения G&amp;G</h2>
         <h2 data-i18n-en>Next-Generation G&amp;G Syntax</h2>
-        <p data-i18n-ru>Простота C++, прямой потоковый вывод `gout`, встроенная математика и нативные Win32 GUI компоненты без громоздких фреймворков.</p>
-        <p data-i18n-en>C++ elegance, direct `gout` stream I/O, built-in vector math, and native Win32 GUI engine without heavy external frameworks.</p>
+        <p data-i18n-ru>Классы и `final class`, `static`, типизированные указатели `Type*`, оператор `new`, `char` и прямой потоковый вывод `gout`.</p>
+        <p data-i18n-en>Classes &amp; `final class`, `static`, typed pointers `Type*`, `new`, `char` literals, and direct `gout` stream I/O.</p>
       </div>
 
-      <div class="code-window-frame">
+      <div class="code-window-frame tilt-surface">
         <div class="code-window-top">
-          <div class="code-tabs-nav" role="tablist">
-            <button type="button" class="code-tab-btn active" data-tab="hello" role="tab">
+          <div class="code-tabs-nav tab-track" role="tablist">
+            <span class="tab-indicator" aria-hidden="true"></span>
+            <button type="button" class="code-tab-btn active" data-tab="hello" role="tab" aria-selected="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                 <polyline points="14 2 14 8 20 8"/>
@@ -223,7 +404,7 @@
               </svg>
               <span>hello.grass</span>
             </button>
-            <button type="button" class="code-tab-btn" data-tab="math" role="tab">
+            <button type="button" class="code-tab-btn" data-tab="math" role="tab" aria-selected="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="18" y1="20" x2="18" y2="10"/>
                 <line x1="12" y1="20" x2="12" y2="4"/>
@@ -231,7 +412,7 @@
               </svg>
               <span>fast_math.grass</span>
             </button>
-            <button type="button" class="code-tab-btn" data-tab="gui" role="tab">
+            <button type="button" class="code-tab-btn" data-tab="gui" role="tab" aria-selected="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
                 <line x1="3" y1="9" x2="21" y2="9"/>
@@ -239,14 +420,14 @@
               </svg>
               <span>gui_window.grass</span>
             </button>
-            <button type="button" class="code-tab-btn" data-tab="audio" role="tab">
+            <button type="button" class="code-tab-btn" data-tab="audio" role="tab" aria-selected="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                 <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
               </svg>
               <span>audio_synth.grass</span>
             </button>
-            <button type="button" class="code-tab-btn" data-tab="kernel" role="tab">
+            <button type="button" class="code-tab-btn" data-tab="kernel" role="tab" aria-selected="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="4" y="4" width="16" height="16" rx="2" ry="2"/>
                 <rect x="9" y="9" width="6" height="6"/>
@@ -264,7 +445,7 @@
           </div>
 
           <div class="code-actions-top">
-            <button class="code-copy-btn" id="copyCodeBtn">
+            <button type="button" class="code-copy-btn" id="copyCodeBtn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
@@ -275,31 +456,79 @@
           </div>
         </div>
 
-        <div class="code-window-content">
-          <!-- Snippet 1: hello.grass -->
+        <div class="code-window-content" id="codeWindowContent">
+          <!-- Snippet 1: hello.grass (Modern OOP, Pointers, new, char, static, gout) -->
           <div class="code-snippet-panel active" id="snippet-hello">
             <pre data-i18n-ru><code><span class="tok-dir">!GrassGreen!</span>
 
-<span class="tok-com">// Быстрый старт: точка входа main() и потоковый вывод gout</span>
+<span class="tok-com">// AST-выражение: классы, final class, указатели Type*, new, char, static и gout</span>
+<span class="tok-kw">class</span> <span class="tok-fn">Expression</span> {
+    <span class="tok-kw">public int</span> <span class="tok-fn">eval</span>() { <span class="tok-kw">return</span> <span class="tok-num">0</span>; }
+}
+
+<span class="tok-kw">final class</span> <span class="tok-fn">NumberExpr</span> : <span class="tok-fn">Expression</span> {
+    <span class="tok-kw">private int</span> value;
+    <span class="tok-kw">public</span> <span class="tok-fn">NumberExpr</span>(<span class="tok-kw">int</span> v) { value = v; }
+    <span class="tok-kw">public int</span> <span class="tok-fn">eval</span>() { <span class="tok-kw">return</span> value; }
+}
+
+<span class="tok-kw">final class</span> <span class="tok-fn">BinaryExpr</span> : <span class="tok-fn">Expression</span> {
+    <span class="tok-kw">private</span> <span class="tok-fn">Expression</span>* left, right;
+    <span class="tok-kw">private char</span> op;
+    <span class="tok-kw">public static int</span> node_count = <span class="tok-num">0</span>;
+
+    <span class="tok-kw">public</span> <span class="tok-fn">BinaryExpr</span>(<span class="tok-fn">Expression</span>* l, <span class="tok-kw">char</span> oper, <span class="tok-fn">Expression</span>* r) {
+        left = l;
+        right = r;
+        op = oper;
+        node_count = node_count + <span class="tok-num">1</span>;
+    }
+
+    <span class="tok-kw">public int</span> <span class="tok-fn">eval</span>() {
+        <span class="tok-kw">if</span> (op == <span class="tok-str">'+'</span>) <span class="tok-kw">return</span> left-&gt;<span class="tok-fn">eval</span>() + right-&gt;<span class="tok-fn">eval</span>();
+        <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+    }
+}
+
 <span class="tok-kw">int</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">take</span> project = <span class="tok-str">"GrassGreen"</span>;
-    <span class="tok-kw">take</span> version = <span class="tok-num">4.3</span>;
-
-    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"Добро пожаловать в "</span> <span class="tok-op">&lt;&lt;</span> project <span class="tok-op">&lt;&lt;</span> <span class="tok-str">" v"</span> <span class="tok-op">&lt;&lt;</span> version <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
-    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"Self-Hosting Core &amp; RAII активны."</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
-
+    <span class="tok-fn">BinaryExpr</span>* ast = <span class="tok-kw">new</span> <span class="tok-fn">BinaryExpr</span>(<span class="tok-kw">new</span> <span class="tok-fn">NumberExpr</span>(<span class="tok-num">40</span>), <span class="tok-str">'+'</span>, <span class="tok-kw">new</span> <span class="tok-fn">NumberExpr</span>(<span class="tok-num">2</span>));
+    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"AST Eval: "</span> <span class="tok-op">&lt;&lt;</span> ast-&gt;<span class="tok-fn">eval</span>() <span class="tok-op">&lt;&lt;</span> <span class="tok-str">" | Binary Nodes: "</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">BinaryExpr</span>::node_count <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre>
             <pre data-i18n-en><code><span class="tok-dir">!GrassGreen!</span>
 
-<span class="tok-com">// Quick start: main() entry point and gout stream I/O</span>
+<span class="tok-com">// AST expression: classes, final class, Type* pointers, new, char, static &amp; gout</span>
+<span class="tok-kw">class</span> <span class="tok-fn">Expression</span> {
+    <span class="tok-kw">public int</span> <span class="tok-fn">eval</span>() { <span class="tok-kw">return</span> <span class="tok-num">0</span>; }
+}
+
+<span class="tok-kw">final class</span> <span class="tok-fn">NumberExpr</span> : <span class="tok-fn">Expression</span> {
+    <span class="tok-kw">private int</span> value;
+    <span class="tok-kw">public</span> <span class="tok-fn">NumberExpr</span>(<span class="tok-kw">int</span> v) { value = v; }
+    <span class="tok-kw">public int</span> <span class="tok-fn">eval</span>() { <span class="tok-kw">return</span> value; }
+}
+
+<span class="tok-kw">final class</span> <span class="tok-fn">BinaryExpr</span> : <span class="tok-fn">Expression</span> {
+    <span class="tok-kw">private</span> <span class="tok-fn">Expression</span>* left, right;
+    <span class="tok-kw">private char</span> op;
+    <span class="tok-kw">public static int</span> node_count = <span class="tok-num">0</span>;
+
+    <span class="tok-kw">public</span> <span class="tok-fn">BinaryExpr</span>(<span class="tok-fn">Expression</span>* l, <span class="tok-kw">char</span> oper, <span class="tok-fn">Expression</span>* r) {
+        left = l;
+        right = r;
+        op = oper;
+        node_count = node_count + <span class="tok-num">1</span>;
+    }
+
+    <span class="tok-kw">public int</span> <span class="tok-fn">eval</span>() {
+        <span class="tok-kw">if</span> (op == <span class="tok-str">'+'</span>) <span class="tok-kw">return</span> left-&gt;<span class="tok-fn">eval</span>() + right-&gt;<span class="tok-fn">eval</span>();
+        <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+    }
+}
+
 <span class="tok-kw">int</span> <span class="tok-fn">main</span>() {
-    <span class="tok-kw">take</span> project = <span class="tok-str">"GrassGreen"</span>;
-    <span class="tok-kw">take</span> version = <span class="tok-num">4.3</span>;
-
-    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"Welcome to "</span> <span class="tok-op">&lt;&lt;</span> project <span class="tok-op">&lt;&lt;</span> <span class="tok-str">" v"</span> <span class="tok-op">&lt;&lt;</span> version <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
-    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"Self-Hosting Core &amp; RAII are active."</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
-
+    <span class="tok-fn">BinaryExpr</span>* ast = <span class="tok-kw">new</span> <span class="tok-fn">BinaryExpr</span>(<span class="tok-kw">new</span> <span class="tok-fn">NumberExpr</span>(<span class="tok-num">40</span>), <span class="tok-str">'+'</span>, <span class="tok-kw">new</span> <span class="tok-fn">NumberExpr</span>(<span class="tok-num">2</span>));
+    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"AST Eval: "</span> <span class="tok-op">&lt;&lt;</span> ast-&gt;<span class="tok-fn">eval</span>() <span class="tok-op">&lt;&lt;</span> <span class="tok-str">" | Binary Nodes: "</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">BinaryExpr</span>::node_count <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre>
           </div>
@@ -310,44 +539,52 @@
 <span class="tok-dir">!FastMath!</span>
 <span class="tok-dir">!time!</span>
 
-<span class="tok-com">// Демонстрация скорости: вычисления с таймером и интерполяцией lerp</span>
+<span class="tok-com">// Вычислительный бенчмарк: final class + static методы + FastMath + RAII-таймер</span>
+<span class="tok-kw">final class</span> <span class="tok-fn">VectorBench</span> {
+    <span class="tok-kw">public static</span> <span class="tok-kw">take</span> <span class="tok-fn">accumulate</span>(<span class="tok-kw">int</span> steps) {
+        <span class="tok-kw">take</span> total = <span class="tok-num">0.0</span>;
+        <span class="tok-kw">for</span> (<span class="tok-kw">take</span> i = <span class="tok-num">1</span>; i &lt;= steps; i++) {
+            <span class="tok-kw">take</span> t = i / (steps * <span class="tok-num">1.0</span>);
+            <span class="tok-kw">take</span> factor = <span class="tok-fn">lerp</span>(<span class="tok-num">1.0</span>, <span class="tok-num">2.5</span>, t);
+            total = total + <span class="tok-fn">sin</span>(t) * <span class="tok-fn">discor</span>(i) * factor;
+        }
+        <span class="tok-kw">return</span> total;
+    }
+}
+
 <span class="tok-kw">int</span> <span class="tok-fn">main</span>() {
     <span class="tok-fn">start_time</span>();
-
-    <span class="tok-kw">take</span> total = <span class="tok-num">0.0</span>;
-    <span class="tok-kw">for</span> (<span class="tok-kw">take</span> i = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">50000</span>; i++) {
-        <span class="tok-kw">take</span> t = i / <span class="tok-num">50000.0</span>;
-        <span class="tok-kw">take</span> factor = <span class="tok-fn">lerp</span>(<span class="tok-num">1.0</span>, <span class="tok-num">2.5</span>, t);
-        total = total + <span class="tok-fn">sin</span>(t) * <span class="tok-fn">discor</span>(i) * factor;
-    }
-
+    <span class="tok-kw">take</span> total = <span class="tok-fn">VectorBench</span>::<span class="tok-fn">accumulate</span>(<span class="tok-num">50000</span>);
     <span class="tok-fn">stop_time</span>();
 
     <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"Итоговый результат: "</span> <span class="tok-op">&lt;&lt;</span> total <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
     <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"Время расчёта 50к итераций: "</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">conclus_time</span>() <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
-
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre>
             <pre data-i18n-en><code><span class="tok-dir">!GrassGreen!</span>
 <span class="tok-dir">!FastMath!</span>
 <span class="tok-dir">!time!</span>
 
-<span class="tok-com">// Performance demo: fast math with execution timer and lerp interpolation</span>
+<span class="tok-com">// Compute benchmark: final class + static methods + FastMath + hardware timer</span>
+<span class="tok-kw">final class</span> <span class="tok-fn">VectorBench</span> {
+    <span class="tok-kw">public static</span> <span class="tok-kw">take</span> <span class="tok-fn">accumulate</span>(<span class="tok-kw">int</span> steps) {
+        <span class="tok-kw">take</span> total = <span class="tok-num">0.0</span>;
+        <span class="tok-kw">for</span> (<span class="tok-kw">take</span> i = <span class="tok-num">1</span>; i &lt;= steps; i++) {
+            <span class="tok-kw">take</span> t = i / (steps * <span class="tok-num">1.0</span>);
+            <span class="tok-kw">take</span> factor = <span class="tok-fn">lerp</span>(<span class="tok-num">1.0</span>, <span class="tok-num">2.5</span>, t);
+            total = total + <span class="tok-fn">sin</span>(t) * <span class="tok-fn">discor</span>(i) * factor;
+        }
+        <span class="tok-kw">return</span> total;
+    }
+}
+
 <span class="tok-kw">int</span> <span class="tok-fn">main</span>() {
     <span class="tok-fn">start_time</span>();
-
-    <span class="tok-kw">take</span> total = <span class="tok-num">0.0</span>;
-    <span class="tok-kw">for</span> (<span class="tok-kw">take</span> i = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">50000</span>; i++) {
-        <span class="tok-kw">take</span> t = i / <span class="tok-num">50000.0</span>;
-        <span class="tok-kw">take</span> factor = <span class="tok-fn">lerp</span>(<span class="tok-num">1.0</span>, <span class="tok-num">2.5</span>, t);
-        total = total + <span class="tok-fn">sin</span>(t) * <span class="tok-fn">discor</span>(i) * factor;
-    }
-
+    <span class="tok-kw">take</span> total = <span class="tok-fn">VectorBench</span>::<span class="tok-fn">accumulate</span>(<span class="tok-num">50000</span>);
     <span class="tok-fn">stop_time</span>();
 
     <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"Computation result: "</span> <span class="tok-op">&lt;&lt;</span> total <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
     <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"Time for 50k iterations: "</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">conclus_time</span>() <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
-
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre>
           </div>
@@ -513,7 +750,7 @@
 
       <div class="arch-grid">
         <!-- Card 1: Native x86-64, PE32+, Linux ELF & ISO Packer -->
-        <article class="arch-card">
+        <article class="arch-card tilt-surface">
           <div class="arch-card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
@@ -533,7 +770,7 @@
         </article>
 
         <!-- Card 2: Embedded Kernel Assembler !asm! -->
-        <article class="arch-card">
+        <article class="arch-card tilt-surface">
           <div class="arch-card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="16 18 22 12 16 6"/>
@@ -552,7 +789,7 @@
         </article>
 
         <!-- Card 3: Direct-Threaded VM & JIT -->
-        <article class="arch-card">
+        <article class="arch-card tilt-surface">
           <div class="arch-card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
@@ -570,7 +807,7 @@
         </article>
 
         <!-- Card 4: Bare-Metal OS & Keyboard Controller -->
-        <article class="arch-card">
+        <article class="arch-card tilt-surface">
           <div class="arch-card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="4" width="20" height="16" rx="2" ry="2"/>
@@ -596,7 +833,7 @@
           </div>
         </article>
         <!-- Card 5: Deterministic RAII, Typed Pointers & Universal FFI -->
-        <article class="arch-card">
+        <article class="arch-card tilt-surface">
           <div class="arch-card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -614,7 +851,7 @@
         </article>
 
         <!-- Card 6: Self-Hosting & Language Generator -->
-        <article class="arch-card">
+        <article class="arch-card tilt-surface">
           <div class="arch-card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -1726,8 +1963,9 @@
         <p data-i18n-en>Key evolution milestones of GrassGreen: v4.0 core architecture, v4.1 VD+ GUI, v4.2 Bare-Metal OS, and v4.3.0 Self-Hosting, RAII &amp; Universal FFI release.</p>
       </div>
 
-      <div class="roadmap-filter-bar">
-        <button type="button" class="roadmap-filter-btn active" data-category="all">
+      <div class="roadmap-filter-bar tab-track" role="tablist" aria-label="Roadmap Category Filter">
+        <span class="tab-indicator" aria-hidden="true"></span>
+        <button type="button" class="roadmap-filter-btn active" data-category="all" role="tab" aria-selected="true">
           <span data-i18n-ru>Все вехи</span>
           <span data-i18n-en>All Milestones</span>
         </button>
@@ -2506,8 +2744,28 @@
         <p data-i18n-en>Comprehensive guides and specifications across all subsystems in the GitHub repository.</p>
       </div>
 
-      <div class="docs-quick-grid">
-        <div class="doc-quick-card">
+      <div class="docs-filter-bar tab-track" role="tablist" aria-label="Documentation Categories">
+        <span class="tab-indicator" aria-hidden="true"></span>
+        <button type="button" class="docs-filter-btn active" data-doc-filter="all" role="tab" aria-selected="true">
+          <span data-i18n-ru>Все разделы</span>
+          <span data-i18n-en>All Sections</span>
+        </button>
+        <button type="button" class="docs-filter-btn" data-doc-filter="core" role="tab" aria-selected="false">
+          <span data-i18n-ru>Ядро &amp; Синтаксис</span>
+          <span data-i18n-en>Core &amp; Syntax</span>
+        </button>
+        <button type="button" class="docs-filter-btn" data-doc-filter="lowlevel" role="tab" aria-selected="false">
+          <span data-i18n-ru>Low-Level &amp; OS</span>
+          <span data-i18n-en>Low-Level &amp; OS</span>
+        </button>
+        <button type="button" class="docs-filter-btn" data-doc-filter="subsystems" role="tab" aria-selected="false">
+          <span data-i18n-ru>GUI, Аудио &amp; DSL</span>
+          <span data-i18n-en>GUI, Audio &amp; DSL</span>
+        </button>
+      </div>
+
+      <div class="docs-quick-grid" id="docsQuickGrid">
+        <div class="doc-quick-card tilt-surface" data-doc-cat="core">
           <div class="doc-quick-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -2527,7 +2785,7 @@
           </a>
         </div>
 
-        <div class="doc-quick-card">
+        <div class="doc-quick-card tilt-surface" data-doc-cat="core">
           <div class="doc-quick-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="12 2 2 7 12 12 22 7 12 2"/>
@@ -2546,7 +2804,7 @@
           </a>
         </div>
 
-        <div class="doc-quick-card">
+        <div class="doc-quick-card tilt-surface" data-doc-cat="lowlevel">
           <div class="doc-quick-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="4" width="16" height="16" rx="2"/>
@@ -2568,7 +2826,7 @@
           </a>
         </div>
 
-        <div class="doc-quick-card">
+        <div class="doc-quick-card tilt-surface" data-doc-cat="lowlevel">
           <div class="doc-quick-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="4" width="20" height="16" rx="2" ry="2"/>
@@ -2588,7 +2846,7 @@
           </a>
         </div>
 
-        <div class="doc-quick-card">
+        <div class="doc-quick-card tilt-surface" data-doc-cat="subsystems">
           <div class="doc-quick-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
@@ -2607,7 +2865,7 @@
           </a>
         </div>
 
-        <div class="doc-quick-card">
+        <div class="doc-quick-card tilt-surface" data-doc-cat="subsystems">
           <div class="doc-quick-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -2625,7 +2883,7 @@
           </a>
         </div>
 
-        <div class="doc-quick-card">
+        <div class="doc-quick-card tilt-surface" data-doc-cat="core lowlevel">
           <div class="doc-quick-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"/>
@@ -2644,7 +2902,7 @@
           </a>
         </div>
 
-        <div class="doc-quick-card">
+        <div class="doc-quick-card tilt-surface" data-doc-cat="lowlevel core">
           <div class="doc-quick-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
@@ -2662,7 +2920,7 @@
           </a>
         </div>
 
-        <div class="doc-quick-card">
+        <div class="doc-quick-card tilt-surface" data-doc-cat="subsystems core">
           <div class="doc-quick-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 20h9"/>

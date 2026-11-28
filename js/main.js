@@ -1,7 +1,7 @@
 /**
  * GrassGreen (G&G) — Official Website Script
  * High-performance vanilla JavaScript: Mobile Drawer, Tab Indicators,
- * Stable Grid Accordion, 3D AST Pipeline Viewport & Desktop Card Tilt.
+ * 3D Tab Transitions, Stable Grid Accordion & 3D GrassGreen Crystal Scene.
  * Author: m1oky (https://github.com/m1oky/GrassGreen)
  */
 
@@ -9,6 +9,25 @@ document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // --- Initial 3D Entrance on Tab Open / Reveal ---
+  const heroSection = document.getElementById('hero');
+  if (heroSection && !prefersReducedMotion) {
+    let entrancePlayed = !document.hidden;
+    if (document.hidden) {
+      heroSection.classList.remove('hero-enter-play');
+      const onVis = () => {
+        if (!document.hidden && !entrancePlayed) {
+          entrancePlayed = true;
+          void heroSection.offsetWidth;
+          heroSection.classList.add('hero-enter-play');
+          document.removeEventListener('visibilitychange', onVis);
+        }
+      };
+      document.addEventListener('visibilitychange', onVis);
+    }
+  }
 
   // --- Toast Notification System ---
   const toast = document.getElementById('toastNotice');
@@ -104,7 +123,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Language Switcher (RU / EN) ---
   const langButtons = document.querySelectorAll('.lang-btn');
+  const libSearchInputEl = document.getElementById('libSearchInput');
+  const commitSearchInputEl = document.getElementById('commitSearchInput');
   const storedLang = localStorage.getItem('gg_lang') || 'ru';
+  let onLangChangedCallbacks = [];
 
   function setLanguage(lang) {
     document.documentElement.setAttribute('data-lang', lang);
@@ -113,6 +135,12 @@ document.addEventListener('DOMContentLoaded', () => {
     langButtons.forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lang === lang);
     });
+    [libSearchInputEl, commitSearchInputEl].forEach(inp => {
+      if (!inp) return;
+      const ph = inp.getAttribute(`data-placeholder-${lang}`);
+      if (ph) inp.setAttribute('placeholder', ph);
+    });
+    onLangChangedCallbacks.forEach(fn => fn(lang));
     requestAnimationFrame(syncAllTabIndicators);
   }
 
@@ -147,28 +175,24 @@ document.addEventListener('DOMContentLoaded', () => {
       setMobileMenuOpen(!isOpen);
     });
 
-    // Close on any link click inside drawer
     mobileDrawer.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         setMobileMenuOpen(false);
       });
     });
 
-    // Close when clicking outside the drawer panel
     mobileDrawer.addEventListener('click', e => {
       if (mobilePanel && !mobilePanel.contains(e.target)) {
         setMobileMenuOpen(false);
       }
     });
 
-    // Close on Escape key
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
         setMobileMenuOpen(false);
       }
     });
 
-    // Auto-close when resizing to desktop (>= 900px)
     window.addEventListener('resize', () => {
       if (window.innerWidth >= 900 && mobileDrawer.classList.contains('is-open')) {
         setMobileMenuOpen(false);
@@ -176,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
-  // --- Code Showcase Tabs (with Smooth Container Height & Sliding Indicator) ---
+  // --- Code Showcase Tabs (with 3D Transition & Smooth Container Height) ---
   const codeTabsNav = document.querySelector('.code-tabs-nav');
   const tabBtns = document.querySelectorAll('.code-tab-btn');
   const codePanels = document.querySelectorAll('.code-snippet-panel');
@@ -211,18 +235,18 @@ document.addEventListener('DOMContentLoaded', () => {
         codeWindowContent.style.height = 'auto';
         const targetHeight = codeWindowContent.offsetHeight;
         codeWindowContent.style.height = `${startHeight}px`;
-        void codeWindowContent.offsetHeight; // force reflow
+        void codeWindowContent.offsetHeight;
         codeWindowContent.style.height = `${targetHeight}px`;
 
         if (codeHeightTimer) clearTimeout(codeHeightTimer);
         codeHeightTimer = setTimeout(() => {
           codeWindowContent.style.height = 'auto';
-        }, 270);
+        }, 280);
       }
     });
   });
 
-  // --- Copy Code Window Content (respecting active language) ---
+  // --- Copy Code Window Content ---
   const copyCodeBtn = document.getElementById('copyCodeBtn');
   if (copyCodeBtn) {
     copyCodeBtn.addEventListener('click', e => {
@@ -241,7 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- Terminal Command Mode Switcher ---
+  // --- Terminal Command Mode Switcher (3D Flip-In) ---
   const terminalModesTrack = document.querySelector('.terminal-modes');
   const termModeBtns = document.querySelectorAll('.term-mode-btn');
   const termCmdText = document.getElementById('terminalCmdText');
@@ -259,11 +283,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const cmd = btn.dataset.cmd;
       if (termCmdText && cmd) {
-        termCmdText.style.opacity = '0.35';
-        requestAnimationFrame(() => {
-          termCmdText.textContent = cmd;
-          termCmdText.style.opacity = '1';
-        });
+        termCmdText.classList.remove('is-switching');
+        termCmdText.textContent = cmd;
+        if (!prefersReducedMotion) {
+          void termCmdText.offsetWidth;
+          termCmdText.classList.add('is-switching');
+        }
       }
     });
   });
@@ -291,11 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const fnList = card.querySelector('.lib-card-fn-list');
     card.classList.toggle('expanded', expand);
     if (!fnList) return;
-    if (expand) {
-      fnList.style.maxHeight = `${fnList.scrollHeight + 24}px`;
-    } else {
-      fnList.style.maxHeight = '0px';
-    }
+    fnList.style.maxHeight = expand ? `${fnList.scrollHeight + 24}px` : '0px';
   }
 
   libCards.forEach(card => {
@@ -343,6 +364,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Helper for staggered 3D filter reveal
+  function triggerFilter3d(items, shouldShowFn, visibleDisplay) {
+    let idx = 0;
+    items.forEach(item => {
+      item.classList.remove('filter-3d-in');
+      item.style.animationDelay = '';
+      if (shouldShowFn(item)) {
+        item.style.display = visibleDisplay;
+        if (!prefersReducedMotion) {
+          void item.offsetWidth;
+          item.style.animationDelay = `${Math.min(idx, 8) * 24}ms`;
+          item.classList.add('filter-3d-in');
+        }
+        idx++;
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
   // --- Roadmap Category Filtering ---
   const roadmapBar = document.querySelector('.roadmap-filter-bar');
   const roadmapBtns = document.querySelectorAll('.roadmap-filter-btn');
@@ -360,11 +401,14 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute('aria-selected', 'true');
       syncTabIndicator(roadmapBar);
 
-      timelineItems.forEach(item => {
-        const itemCat = item.dataset.category || '';
-        const match = category === 'all' || itemCat === category || itemCat.split(' ').includes(category);
-        item.style.display = match ? 'block' : 'none';
-      });
+      triggerFilter3d(
+        timelineItems,
+        item => {
+          const itemCat = item.dataset.category || '';
+          return category === 'all' || itemCat === category || itemCat.split(' ').includes(category);
+        },
+        'block'
+      );
     });
   });
 
@@ -385,13 +429,288 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute('aria-selected', 'true');
       syncTabIndicator(docsBar);
 
-      docCards.forEach(card => {
-        const cats = (card.dataset.docCat || '').split(' ');
-        const match = filter === 'all' || cats.includes(filter);
-        card.style.display = match ? 'flex' : 'none';
-      });
+      triggerFilter3d(
+        docCards,
+        card => {
+          const cats = (card.dataset.docCat || '').split(' ');
+          return filter === 'all' || cats.includes(filter);
+        },
+        'flex'
+      );
     });
   });
+
+  // --- History Section Tabs (Chronicle & Live GitHub Commits) ---
+  const historyTabBar = document.querySelector('.history-tabs-bar');
+  const historyTabBtns = document.querySelectorAll('.history-tab-btn');
+  const chroniclePane = document.getElementById('historyChroniclePane');
+  const commitsPane = document.getElementById('historyCommitsPane');
+
+  historyTabBtns.forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      const mode = btn.dataset.historyTab;
+      if (btn.classList.contains('active')) return;
+
+      historyTabBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      syncTabIndicator(historyTabBar);
+
+      const showChronicle = mode === 'all' || mode === 'chronicle';
+      const showCommits = mode === 'all' || mode === 'commits';
+
+      [
+        { el: chroniclePane, show: showChronicle },
+        { el: commitsPane, show: showCommits }
+      ].forEach(({ el, show }) => {
+        if (!el) return;
+        el.classList.remove('is-tab-entering');
+        el.classList.toggle('active', show);
+        if (show && !prefersReducedMotion) {
+          void el.offsetWidth;
+          el.classList.add('is-tab-entering');
+        }
+      });
+
+      requestAnimationFrame(syncAllTabIndicators);
+    });
+  });
+
+  // --- Live GitHub Commits Feed (Full Repo History from Day 1) ---
+  const FALLBACK_COMMITS = Array.isArray(window.GG_COMMITS_FALLBACK) ? window.GG_COMMITS_FALLBACK : [];
+
+  function classifyCommitTag(message) {
+    const m = message.toLowerCase();
+    if (/\(vscode\)|\bvs\b|visual studio|extension|\.vsix/.test(m)) return 'VS Ext';
+    if (/\bdocs?\b|readme|llms|guide|spec|roadmap/.test(m)) return 'Docs';
+    if (/\(native|x86|sse2|avx2|pe32|elf|baremetal|jit|multiboot/.test(m)) return 'Native x86';
+    if (/\bvm\b|bytecode|thread|nan-boxing|dispatch/.test(m)) return 'VM';
+    if (/\(stdlib|2d|3d|ui|perf\(io\)|system\(\)|physics|math|hardware|keyboard|!/.test(m)) return 'Stdlib';
+    return 'Compiler';
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatCommitDate(isoDate, lang) {
+    try {
+      const d = new Date(isoDate);
+      return new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      }).format(d);
+    } catch (_) {
+      return isoDate.slice(0, 10);
+    }
+  }
+
+  const commitsGrid = document.getElementById('commitsFeedGrid');
+  const commitsSourceLabel = document.getElementById('commitsSourceLabel');
+  const commitsTotalCountEl = document.getElementById('commitsTotalCount');
+  const commitFilterBar = document.querySelector('.commit-filter-bar');
+  const commitFilterBtns = document.querySelectorAll('.commit-filter-btn');
+  const commitsPagination = document.getElementById('commitsPagination');
+  const commitsLoadMoreBtn = document.getElementById('commitsLoadMoreBtn');
+  const commitsShowAllBtn = document.getElementById('commitsShowAllBtn');
+
+  let activeCommits = FALLBACK_COMMITS.slice();
+  let activeCommitTag = 'all';
+  let commitSearchQuery = '';
+  let commitVisibleLimit = 20;
+  let commitsSourceMode = 'snapshot';
+
+  function updateCommitsMeta(lang, filteredLen, totalLen) {
+    if (commitsSourceLabel) {
+      if (commitsSourceMode === 'live') {
+        commitsSourceLabel.textContent = 'GitHub API · main';
+      } else {
+        commitsSourceLabel.textContent = lang === 'ru' ? 'Полный срез · main' : 'Full Snapshot · main';
+      }
+    }
+    if (commitsTotalCountEl) {
+      if (filteredLen !== totalLen) {
+        commitsTotalCountEl.textContent = `${filteredLen} / ${totalLen}`;
+      } else {
+        commitsTotalCountEl.textContent = lang === 'ru' ? `${totalLen} коммитов` : `${totalLen} commits`;
+      }
+    }
+  }
+
+  function renderCommits(animate = false) {
+    if (!commitsGrid) return;
+    const lang = document.documentElement.getAttribute('data-lang') || 'ru';
+
+    const filtered = activeCommits.filter(c => {
+      const tag = classifyCommitTag(c.message);
+      const tagOk = activeCommitTag === 'all' || tag === activeCommitTag;
+      if (!tagOk) return false;
+      if (!commitSearchQuery) return true;
+      return c.message.toLowerCase().includes(commitSearchQuery) || c.sha.toLowerCase().includes(commitSearchQuery);
+    });
+
+    updateCommitsMeta(lang, filtered.length, activeCommits.length);
+
+    const visibleItems = filtered.slice(0, commitVisibleLimit);
+    const linkLabel = lang === 'ru' ? 'Открыть коммит' : 'View commit';
+
+    commitsGrid.innerHTML = visibleItems.map((c, idx) => {
+      const shortSha = escapeHtml(c.sha.slice(0, 7));
+      const fullSha = escapeHtml(c.sha);
+      const tag = classifyCommitTag(c.message);
+      const dateStr = escapeHtml(formatCommitDate(c.date, lang));
+      const msg = escapeHtml(c.message);
+      const delayStyle = animate && !prefersReducedMotion ? `style="animation-delay: ${Math.min(idx, 8) * 20}ms"` : '';
+      const cls = animate ? 'commit-card tilt-surface spotlight-surface filter-3d-in' : 'commit-card tilt-surface spotlight-surface';
+
+      return `
+        <article class="${cls}" data-tag="${escapeHtml(tag)}" ${delayStyle}>
+          <div class="commit-card-top">
+            <span class="commit-sha">${shortSha}</span>
+            <span class="commit-tag" data-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</span>
+          </div>
+          <p class="commit-msg">${msg}</p>
+          <div class="commit-card-bottom">
+            <span>${dateStr}</span>
+            <a href="https://github.com/m1oky/GrassGreen/commit/${fullSha}" target="_blank" rel="noopener noreferrer" class="commit-link">
+              <span>${linkLabel}</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"/>
+                <polyline points="7 7 17 7 17 17"/>
+              </svg>
+            </a>
+          </div>
+        </article>`;
+    }).join('');
+
+    if (commitsPagination) {
+      const remaining = filtered.length - visibleItems.length;
+      if (remaining <= 0) {
+        commitsPagination.setAttribute('hidden', '');
+      } else {
+        commitsPagination.removeAttribute('hidden');
+        if (commitsLoadMoreBtn) {
+          const step = Math.min(20, remaining);
+          commitsLoadMoreBtn.innerHTML = lang === 'ru'
+            ? `<span>Показать ещё ${step}</span>`
+            : `<span>Show ${step} more</span>`;
+        }
+        if (commitsShowAllBtn) {
+          commitsShowAllBtn.innerHTML = lang === 'ru'
+            ? `<span>Показать все (${filtered.length})</span>`
+            : `<span>Show all (${filtered.length})</span>`;
+        }
+      }
+    }
+
+    attachCursorSpotlightAndTilt(commitsGrid);
+  }
+
+  if (commitsLoadMoreBtn) {
+    commitsLoadMoreBtn.addEventListener('click', e => {
+      e.preventDefault();
+      commitVisibleLimit += 20;
+      renderCommits(false);
+    });
+  }
+  if (commitsShowAllBtn) {
+    commitsShowAllBtn.addEventListener('click', e => {
+      e.preventDefault();
+      commitVisibleLimit = activeCommits.length + 100;
+      renderCommits(false);
+    });
+  }
+  if (commitSearchInputEl) {
+    commitSearchInputEl.addEventListener('input', () => {
+      commitSearchQuery = commitSearchInputEl.value.toLowerCase().trim();
+      commitVisibleLimit = 20;
+      renderCommits(false);
+    });
+  }
+
+  commitFilterBtns.forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      activeCommitTag = btn.dataset.commitTag || 'all';
+      commitVisibleLimit = 20;
+      commitFilterBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      syncTabIndicator(commitFilterBar);
+      renderCommits(true);
+    });
+  });
+
+  onLangChangedCallbacks.push(() => {
+    renderCommits(false);
+  });
+
+  async function loadGitHubCommits() {
+    if (!commitsGrid) return;
+    renderCommits(false);
+
+    const cachedRaw = sessionStorage.getItem('gg_all_commits_cache');
+    const cachedTs = sessionStorage.getItem('gg_all_commits_ts');
+    const now = Date.now();
+
+    if (cachedRaw && cachedTs && (now - Number(cachedTs) < 300000)) {
+      try {
+        const parsed = JSON.parse(cachedRaw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          activeCommits = parsed;
+          commitsSourceMode = 'live';
+          renderCommits(false);
+          return;
+        }
+      } catch (_) {}
+    }
+
+    try {
+      const collected = [];
+      for (let page = 1; page <= 12; page++) {
+        const response = await fetch(`https://api.github.com/repos/m1oky/GrassGreen/commits?sha=main&per_page=100&page=${page}`, {
+          headers: { 'Accept': 'application/vnd.github.v3+json' }
+        });
+        if (!response.ok) break;
+        const data = await response.json();
+        if (!Array.isArray(data) || data.length === 0) break;
+
+        data.forEach(item => {
+          const sha = item.sha || '';
+          const date = item.commit?.author?.date || item.commit?.committer?.date || '';
+          const message = (item.commit?.message || '').split('\n')[0].trim();
+          if (sha && message) {
+            collected.push({ sha, date, message });
+          }
+        });
+
+        if (data.length < 100) break;
+      }
+
+      if (collected.length > 0) {
+        activeCommits = collected;
+        commitsSourceMode = 'live';
+        sessionStorage.setItem('gg_all_commits_cache', JSON.stringify(collected));
+        sessionStorage.setItem('gg_all_commits_ts', String(now));
+        renderCommits(false);
+      }
+    } catch (_) {
+      // Keep full snapshot fallback cleanly
+    }
+  }
+  loadGitHubCommits();
 
   // Initial sync of all sliding tab indicators
   syncAllTabIndicators();
@@ -404,76 +723,186 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
-  // --- Desktop 3D Perspective Card Tilt ---
-  function initCardTilt() {
-    if (prefersReducedMotion) return;
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  // --- Smooth Inertial 3D Tilt (lerp) + Cursor Spotlight ---
+  function attachCursorSpotlightAndTilt(root = document) {
+    const spotlightSelectors = [
+      '.spotlight-surface',
+      '.arch-card',
+      '.lib-card',
+      '.history-milestone-card',
+      '.commit-card',
+      '.timeline-card',
+      '.doc-quick-card',
+      '.code-window-frame',
+      '.btn-primary',
+      '.btn-secondary',
+      '.btn-github'
+    ].join(', ');
 
-    const surfaces = document.querySelectorAll('.tilt-surface');
-    surfaces.forEach(el => {
-      const maxDeg = el.classList.contains('code-window-frame') ? 1.4 : 3.2;
-      let rafId = null;
+    root.querySelectorAll(spotlightSelectors).forEach(el => {
+      if (el.hasAttribute('data-spot-bound')) return;
+      el.setAttribute('data-spot-bound', '1');
+
+      if (!canHoverFine) return;
 
       el.addEventListener('mousemove', e => {
-        if (rafId) cancelAnimationFrame(rafId);
-        rafId = requestAnimationFrame(() => {
-          const rect = el.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-          el.style.setProperty('--rx', `${(-ny * maxDeg).toFixed(2)}deg`);
-          el.style.setProperty('--ry', `${(nx * maxDeg).toFixed(2)}deg`);
-        });
+        el.classList.add('is-settled');
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        el.style.setProperty('--mx', `${x.toFixed(1)}px`);
+        el.style.setProperty('--my', `${y.toFixed(1)}px`);
+        el.style.setProperty('--spot-alpha', '1');
       }, { passive: true });
 
       el.addEventListener('mouseleave', () => {
-        if (rafId) cancelAnimationFrame(rafId);
-        el.style.setProperty('--rx', '0deg');
-        el.style.setProperty('--ry', '0deg');
-      });
+        el.style.setProperty('--spot-alpha', '0');
+      }, { passive: true });
+    });
+
+    if (prefersReducedMotion || !canHoverFine) return;
+
+    root.querySelectorAll('.tilt-surface:not([data-tilt-bound])').forEach(el => {
+      el.setAttribute('data-tilt-bound', '1');
+      const maxDeg = el.classList.contains('code-window-frame') ? 1.2 : 3.2;
+
+      let curRx = 0, curRy = 0, curTy = 0;
+      let tgtRx = 0, tgtRy = 0, tgtTy = 0;
+      let hovering = false;
+      let rafRunning = false;
+
+      function tick() {
+        curRx += (tgtRx - curRx) * 0.12;
+        curRy += (tgtRy - curRy) * 0.12;
+        curTy += (tgtTy - curTy) * 0.12;
+
+        el.style.transform = `perspective(1100px) rotateX(${curRx.toFixed(3)}deg) rotateY(${curRy.toFixed(3)}deg) translate3d(0, ${curTy.toFixed(2)}px, 0)`;
+
+        if (
+          hovering ||
+          Math.abs(tgtRx - curRx) > 0.015 ||
+          Math.abs(tgtRy - curRy) > 0.015 ||
+          Math.abs(tgtTy - curTy) > 0.02
+        ) {
+          requestAnimationFrame(tick);
+        } else {
+          rafRunning = false;
+          el.style.transform = '';
+        }
+      }
+
+      function ensureLoop() {
+        if (!rafRunning) {
+          rafRunning = true;
+          requestAnimationFrame(tick);
+        }
+      }
+
+      el.addEventListener('mousemove', e => {
+        el.classList.add('is-settled');
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        hovering = true;
+        tgtRx = -ny * maxDeg;
+        tgtRy = nx * maxDeg;
+        tgtTy = -2;
+        ensureLoop();
+      }, { passive: true });
+
+      el.addEventListener('mouseleave', () => {
+        hovering = false;
+        tgtRx = 0;
+        tgtRy = 0;
+        tgtTy = 0;
+        ensureLoop();
+      }, { passive: true });
     });
   }
-  initCardTilt();
+  attachCursorSpotlightAndTilt();
 
-  // --- Hero Interactive 3D AST & Compiler Pipeline Viewport ---
+  // --- Lightweight One-Shot Soft Reveal (100% native smooth scroll, no 3D distortion) ---
+  function initSoftReveal() {
+    const groups = [
+      document.querySelectorAll('.section-head'),
+      document.querySelectorAll('.code-window-frame, .stdlib-toolbar, .history-tabs-bar, .history-commits-toolbar, .roadmap-filter-bar, .docs-filter-bar'),
+      document.querySelectorAll('.arch-card'),
+      document.querySelectorAll('.lib-card'),
+      document.querySelectorAll('.history-milestone-card'),
+      document.querySelectorAll('.timeline-card'),
+      document.querySelectorAll('.doc-quick-card')
+    ];
+
+    const targets = [];
+    groups.forEach((nodeList, gIdx) => {
+      nodeList.forEach((el, idx) => {
+        el.classList.add('reveal-soft');
+        if (gIdx >= 2) {
+          el.style.setProperty('--card-index', String(idx % 6));
+        }
+        targets.push(el);
+      });
+    });
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      targets.forEach(el => el.classList.add('is-inview', 'is-settled'));
+      return;
+    }
+
+    const markVisible = el => {
+      if (el.classList.contains('is-inview')) return;
+      el.classList.add('is-inview');
+      const delayIdx = Number(el.style.getPropertyValue('--card-index') || 0);
+      setTimeout(() => {
+        el.classList.add('is-settled');
+      }, 520 + delayIdx * 40);
+    };
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          markVisible(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+    const vh = window.innerHeight || 900;
+    targets.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.96) {
+        markVisible(el);
+      } else {
+        io.observe(el);
+      }
+    });
+  }
+  initSoftReveal();
+
+  // --- Hero 3D GrassGreen Crystal & Compilation Orbit Scene ---
   function initHero3DScene() {
     const canvas = document.getElementById('hero3dCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const stageButtons = document.querySelectorAll('.stage-chip');
-    const stageLabelEl = document.getElementById('hero3dStageLabel');
-    const fpsEl = document.getElementById('hero3dFps');
-
     let width = 0;
     let height = 0;
     let dpr = 1;
     let isVisible = true;
-    let selectedStage = -1; // -1 = full pipeline
 
-    // Camera / parallax state
-    let rotY = -0.35;
-    let rotX = 0.24;
-    let targetRotY = -0.35;
-    let targetRotX = 0.24;
-    let parallaxX = 0;
-    let parallaxY = 0;
-    let isDragging = false;
-    let lastPointerX = 0;
-    let lastPointerY = 0;
-
-    const stageMeta = [
-      { label: '0x00 SOURCE (.grass)', focusY: 0.42, focusX: 0.18 },
-      { label: '0x01 AST GRAPH', focusY: 0.05, focusX: 0.30 },
-      { label: '0x02 BYTECODE VM', focusY: -0.42, focusX: 0.16 },
-      { label: '0x03 X86-64 NATIVE', focusY: -0.45, focusX: 0.36 }
-    ];
+    let rotY = 0.25;
+    let rotX = 0.18;
+    let mouseOffsetX = 0;
+    let mouseOffsetY = 0;
+    let scrollOffset = 0;
 
     function resizeCanvas() {
       const rect = canvas.parentElement.getBoundingClientRect();
-      width = Math.max(280, Math.floor(rect.width));
-      height = Math.max(260, Math.floor(rect.height));
+      width = Math.max(260, Math.floor(rect.width));
+      height = Math.max(240, Math.floor(rect.height));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -483,167 +912,129 @@ document.addEventListener('DOMContentLoaded', () => {
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas, { passive: true });
 
-    // Polyhedron builders (vertices + faces + edges)
-    function createBox(cx, cy, cz, sx, sy, sz, accent, label, tag) {
-      const hx = sx / 2, hy = sy / 2, hz = sz / 2;
-      const v = [
-        [cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz],
-        [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz],
-        [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz],
-        [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz]
-      ];
-      const faces = [
-        [0, 3, 2, 1], [4, 5, 6, 7],
-        [0, 1, 5, 4], [2, 3, 7, 6],
-        [0, 4, 7, 3], [1, 2, 6, 5]
-      ];
-      const edges = [
-        [0, 1], [1, 2], [2, 3], [3, 0],
-        [4, 5], [5, 6], [6, 7], [7, 4],
-        [0, 4], [1, 5], [2, 6], [3, 7]
-      ];
-      return { cx, cy, cz, v, faces, edges, accent, label, tag };
+    // Build hexagonal faceted glass crystal (top apex + upper ring + lower ring + bottom apex)
+    const SIDES = 6;
+    const R_PRISM = 68;
+    const Y_RING = 54;
+    const Y_APEX = 108;
+
+    const crystalVerts = [[0, -Y_APEX, 0]]; // 0: top apex
+    for (let i = 0; i < SIDES; i++) {
+      const a = (i / SIDES) * Math.PI * 2 + Math.PI / 6;
+      crystalVerts.push([Math.cos(a) * R_PRISM, -Y_RING, Math.sin(a) * R_PRISM]); // 1..6
+    }
+    for (let i = 0; i < SIDES; i++) {
+      const a = (i / SIDES) * Math.PI * 2 + Math.PI / 6;
+      crystalVerts.push([Math.cos(a) * R_PRISM, Y_RING, Math.sin(a) * R_PRISM]); // 7..12
+    }
+    crystalVerts.push([0, Y_APEX, 0]); // 13: bottom apex
+
+    const crystalFaces = [];
+    const crystalEdges = [];
+    for (let i = 0; i < SIDES; i++) {
+      const n = (i + 1) % SIDES;
+      const u1 = 1 + i, u2 = 1 + n;
+      const l1 = 7 + i, l2 = 7 + n;
+      crystalFaces.push([0, u2, u1]);         // upper pyramid facet
+      crystalFaces.push([u1, u2, l2, l1]);    // middle prism facet
+      crystalFaces.push([13, l1, l2]);        // lower pyramid facet
+      crystalEdges.push([0, u1], [u1, u2], [u1, l1], [l1, l2], [l1, 13]);
     }
 
-    function createOctahedron(cx, cy, cz, r, accent, label, tag) {
-      const v = [
-        [cx, cy - r * 1.15, cz],
-        [cx + r, cy, cz],
-        [cx, cy, cz + r],
-        [cx - r, cy, cz],
-        [cx, cy, cz - r],
-        [cx, cy + r * 1.15, cz]
-      ];
-      const faces = [
-        [0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1],
-        [5, 2, 1], [5, 3, 2], [5, 4, 3], [5, 1, 4]
-      ];
-      const edges = [
-        [0, 1], [0, 2], [0, 3], [0, 4],
-        [5, 1], [5, 2], [5, 3], [5, 4],
-        [1, 2], [2, 3], [3, 4], [4, 1]
-      ];
-      return { cx, cy, cz, v, faces, edges, accent, label, tag };
-    }
-
-    const stages = [
-      createBox(-135, 10, 18, 66, 78, 52, 'emerald', 'Source .grass', '0x00'),
-      createOctahedron(-18, -8, -10, 52, 'cyan', 'AST Graph', '0x01'),
-      createBox(115, -52, 26, 72, 54, 54, 'emerald', 'Bytecode VM', '0x02'),
-      createBox(118, 56, -24, 76, 56, 56, 'cyan', 'x86-64 Native', '0x03')
-    ];
-
-    // Inner AST mini-nodes orbiting stage 1
-    const astSubNodes = [
-      [-18, -76, -12],
-      [-64, 48, -32],
-      [26, 48, 22],
-      [-52, -48, 36]
-    ];
-
-    // Pipeline connections (from -> to)
-    const conduits = [
-      { from: [-102, 8, 12], to: [-62, -6, -8], color: '#22c55e' },
-      { from: [26, -24, -4], to: [79, -50, 22], color: '#4ade80' },
-      { from: [26, 12, -16], to: [80, 52, -20], color: '#00ffcc' }
-    ];
-
-    // Streaming data particles along conduits
-    const particles = [];
-    conduits.forEach((c, cIdx) => {
-      for (let i = 0; i < 6; i++) {
-        particles.push({
-          conduit: cIdx,
-          t: i / 6,
-          speed: 0.0055 + (cIdx * 0.001)
-        });
+    // 3D GrassGreen Logo curves inside the crystal (mapped from assets/logo.svg around center)
+    function sampleCubicBezier(p0, p1, p2, p3, steps) {
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const mt = 1 - t;
+        const x = mt * mt * mt * p0[0] + 3 * mt * mt * t * p1[0] + 3 * mt * t * t * p2[0] + t * t * t * p3[0];
+        const y = mt * mt * mt * p0[1] + 3 * mt * mt * t * p1[1] + 3 * mt * t * t * p2[1] + t * t * t * p3[1];
+        pts.push([x, y]);
       }
-    });
-
-    // Subtle background 3D lattice points
-    const lattice = [];
-    for (let x = -180; x <= 180; x += 90) {
-      for (let z = -120; z <= 120; z += 80) {
-        lattice.push([x, 118, z]);
-      }
+      return pts;
     }
 
-    function projectPoint(px, py, pz, rX, rY) {
-      // Rotate Y then X
-      const cosY = Math.cos(rY), sinY = Math.sin(rY);
-      const x1 = px * cosY - pz * sinY;
-      const z1 = px * sinY + pz * cosY;
+    // Normalize logo coordinates (center ~64,64) to local crystal space
+    const S_LOGO = 0.78;
+    const toLocal = (svgX, svgY) => [(svgX - 64) * S_LOGO, (svgY - 62) * S_LOGO];
 
-      const cosX = Math.cos(rX), sinX = Math.sin(rX);
-      const y2 = py * cosX - z1 * sinX;
-      const z2 = py * sinX + z1 * cosX;
+    const blade1A = sampleCubicBezier(toLocal(40, 88), toLocal(40, 52), toLocal(68, 36), toLocal(88, 28), 14);
+    const blade1B = sampleCubicBezier(toLocal(88, 28), toLocal(76, 54), toLocal(72, 72), toLocal(74, 92), 14);
+    const blade1 = blade1A.concat(blade1B.slice(1));
+    const blade2 = sampleCubicBezier(toLocal(36, 92), toLocal(52, 72), toLocal(72, 64), toLocal(92, 60), 14);
+    const apexSpark = toLocal(88, 28);
 
-      const fov = Math.min(width, height) * 1.35;
-      const camZ = 430;
-      const scale = fov / Math.max(120, camZ + z2);
+    // Three orbital compilation layers: Source .grass -> Bytecode VM -> x86-64 Machine Code
+    const orbits = [
+      {
+        radius: 158,
+        tiltX: -0.36,
+        tiltZ: 0.24,
+        speed: 0.22,
+        color: '74, 222, 128',
+        tokens: ['gout <<', 'final class', 'new Expr*', 'Type*']
+      },
+      {
+        radius: 136,
+        tiltX: 0.52,
+        tiltZ: -0.34,
+        speed: -0.28,
+        color: '34, 197, 94',
+        tokens: ['OP_ADD', 'OP_CALL', 'OP_LOAD', 'OP_RET']
+      },
+      {
+        radius: 118,
+        tiltX: -0.68,
+        tiltZ: -0.46,
+        speed: 0.34,
+        color: '0, 255, 204',
+        tokens: ['mov rax, rdi', 'add eax, ecx', 'syscall', 'ret']
+      }
+    ];
 
+    function rotateVec(x, y, z, rx, ry, rz = 0) {
+      let x1 = x, y1 = y, z1 = z;
+      if (rz !== 0) {
+        const cz = Math.cos(rz), sz = Math.sin(rz);
+        const nx = x1 * cz - y1 * sz;
+        const ny = x1 * sz + y1 * cz;
+        x1 = nx; y1 = ny;
+      }
+      const cy = Math.cos(ry), sy = Math.sin(ry);
+      const x2 = x1 * cy - z1 * sy;
+      const z2 = x1 * sy + z1 * cy;
+
+      const cx = Math.cos(rx), sx = Math.sin(rx);
+      const y3 = y1 * cx - z2 * sx;
+      const z3 = y1 * sx + z2 * cx;
+      return [x2, y3, z3];
+    }
+
+    function project3D(px, py, pz) {
+      const fov = Math.min(width, height) * 0.94;
+      const camZ = 460;
+      const scale = fov / Math.max(150, camZ + pz);
       return {
-        x: width * 0.5 + x1 * scale,
-        y: height * 0.48 + y2 * scale,
-        z: z2,
+        x: width * 0.5 + px * scale,
+        y: height * 0.5 + py * scale,
+        z: pz,
         scale
       };
     }
 
-    // Mouse / Pointer interaction
-    const wrap = canvas.parentElement;
-    wrap.addEventListener('pointerdown', e => {
-      if (e.target.closest('.stage-chip')) return;
-      isDragging = true;
-      lastPointerX = e.clientX;
-      lastPointerY = e.clientY;
-    });
-
+    // Subtle pointer & scroll responsiveness
     window.addEventListener('pointermove', e => {
-      if (isDragging) {
-        const dx = e.clientX - lastPointerX;
-        const dy = e.clientY - lastPointerY;
-        lastPointerX = e.clientX;
-        lastPointerY = e.clientY;
-        targetRotY += dx * 0.0075;
-        targetRotX = Math.max(-0.75, Math.min(0.85, targetRotX + dy * 0.0065));
-      } else {
-        const rect = wrap.getBoundingClientRect();
-        if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
-          parallaxX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.24;
-          parallaxY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.16;
-        }
-      }
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const cx = rect.left + rect.width * 0.5;
+      const cy = rect.top + rect.height * 0.5;
+      mouseOffsetX = Math.max(-0.45, Math.min(0.45, ((e.clientX - cx) / Math.max(width, 320)) * 0.55));
+      mouseOffsetY = Math.max(-0.35, Math.min(0.35, ((e.clientY - cy) / Math.max(height, 280)) * 0.38));
     }, { passive: true });
 
-    window.addEventListener('pointerup', () => {
-      isDragging = false;
+    window.addEventListener('scroll', () => {
+      scrollOffset = Math.min(0.45, window.scrollY * 0.00055);
     }, { passive: true });
-
-    // Mobile tilt parallax (deviceorientation)
-    if (window.DeviceOrientationEvent) {
-      window.addEventListener('deviceorientation', e => {
-        if (typeof e.gamma === 'number' && typeof e.beta === 'number') {
-          parallaxX = Math.max(-0.25, Math.min(0.25, (e.gamma / 45) * 0.22));
-          parallaxY = Math.max(-0.18, Math.min(0.18, ((e.beta - 35) / 45) * 0.16));
-        }
-      }, { passive: true });
-    }
-
-    stageButtons.forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.preventDefault();
-        const idx = Number(btn.dataset.stage);
-        selectedStage = idx;
-        stageButtons.forEach(b => b.classList.toggle('active', Number(b.dataset.stage) === idx));
-        const meta = stageMeta[idx];
-        if (meta) {
-          targetRotY = meta.focusY;
-          targetRotX = meta.focusX;
-          if (stageLabelEl) stageLabelEl.textContent = meta.label;
-        }
-      });
-    });
 
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(entries => {
@@ -652,172 +1043,195 @@ document.addEventListener('DOMContentLoaded', () => {
       io.observe(canvas);
     }
 
-    let time = 0;
-    let frames = 0;
-    let lastFpsTs = performance.now();
+    let t = 0;
 
-    function renderFrame(now) {
+    function renderFrame() {
       requestAnimationFrame(renderFrame);
       if (!isVisible) return;
 
-      frames++;
-      if (now - lastFpsTs >= 600) {
-        const fps = Math.round((frames * 1000) / (now - lastFpsTs));
-        if (fpsEl) fpsEl.textContent = `${Math.min(60, fps)} FPS`;
-        frames = 0;
-        lastFpsTs = now;
-      }
-
       if (!prefersReducedMotion) {
-        time += 0.016;
-        if (!isDragging && selectedStage === -1) {
-          targetRotY += 0.0022;
-        }
+        t += 0.012;
       }
 
-      rotY += (targetRotY + parallaxX - rotY) * 0.08;
-      rotX += (targetRotX + parallaxY - rotX) * 0.08;
+      const targetY = t * 0.45 + mouseOffsetX + scrollOffset;
+      const targetX = 0.16 + Math.sin(t * 0.5) * 0.06 + mouseOffsetY;
+      rotY += (targetY - rotY) * 0.08;
+      rotX += (targetX - rotX) * 0.08;
+
+      const bobY = prefersReducedMotion ? 0 : Math.sin(t * 1.4) * 5;
 
       ctx.clearRect(0, 0, width, height);
 
-      // Draw subtle 3D floor lattice
-      ctx.fillStyle = 'rgba(34, 197, 94, 0.30)';
-      for (let i = 0; i < lattice.length; i++) {
-        const pt = projectPoint(lattice[i][0], lattice[i][1], lattice[i][2], rotX, rotY);
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 1.35, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      // 1. Collect orbit segments & floating instruction tokens with depth
+      const backOrbitSegs = [];
+      const frontOrbitSegs = [];
+      const backTokens = [];
+      const frontTokens = [];
 
-      // Draw conduits + AST sub-connections
-      const astCenterProj = projectPoint(-18, -8, -10, rotX, rotY);
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(0, 255, 204, 0.25)';
-      astSubNodes.forEach((n, i) => {
-        const bob = Math.sin(time * 2 + i) * 5;
-        const p = projectPoint(n[0], n[1] + bob, n[2], rotX, rotY);
-        ctx.beginPath();
-        ctx.moveTo(astCenterProj.x, astCenterProj.y);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-
-        ctx.fillStyle = 'rgba(0, 255, 204, 0.85)';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      conduits.forEach(c => {
-        const p1 = projectPoint(c.from[0], c.from[1], c.from[2], rotX, rotY);
-        const p2 = projectPoint(c.to[0], c.to[1], c.to[2], rotX, rotY);
-        ctx.strokeStyle = c.color === '#00ffcc' ? 'rgba(0, 255, 204, 0.42)' : 'rgba(74, 222, 128, 0.42)';
-        ctx.lineWidth = 1.6;
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      });
-
-      // Update and draw streaming particles
-      particles.forEach(p => {
-        if (!prefersReducedMotion) {
-          p.t = (p.t + p.speed) % 1;
+      orbits.forEach((orb, oIdx) => {
+        const segCount = 64;
+        let prevProj = null;
+        for (let i = 0; i <= segCount; i++) {
+          const ang = (i / segCount) * Math.PI * 2;
+          const lx = Math.cos(ang) * orb.radius;
+          const lz = Math.sin(ang) * orb.radius;
+          // Apply orbit local tilt + global camera rotation
+          const [tx, ty, tz] = rotateVec(lx, 0, lz, orb.tiltX, 0, orb.tiltZ);
+          const [wx, wy, wz] = rotateVec(tx, ty + bobY * 0.4, tz, rotX * 0.55, rotY * 0.35);
+          const p = project3D(wx, wy, wz);
+          if (prevProj) {
+            const seg = { x1: prevProj.x, y1: prevProj.y, x2: p.x, y2: p.y, z: (prevProj.z + p.z) * 0.5, color: orb.color };
+            if (seg.z > 0) backOrbitSegs.push(seg);
+            else frontOrbitSegs.push(seg);
+          }
+          prevProj = p;
         }
-        const c = conduits[p.conduit];
-        const px = c.from[0] + (c.to[0] - c.from[0]) * p.t;
-        const py = c.from[1] + (c.to[1] - c.from[1]) * p.t;
-        const pz = c.from[2] + (c.to[2] - c.from[2]) * p.t;
-        const pt = projectPoint(px, py, pz, rotX, rotY);
 
-        ctx.fillStyle = c.color;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = c.color === '#00ffcc' ? 'rgba(0, 255, 204, 0.24)' : 'rgba(34, 197, 94, 0.24)';
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 7.5, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Collect faces from all polyhedra and painter-sort by depth
-      const faceDrawList = [];
-      const projectedStages = [];
-
-      stages.forEach((shape, sIdx) => {
-        const floatY = prefersReducedMotion ? 0 : Math.sin(time * 1.6 + sIdx * 1.3) * 4.5;
-        const projVerts = shape.v.map(pt => projectPoint(pt[0], pt[1] + floatY, pt[2], rotX, rotY));
-        const centerProj = projectPoint(shape.cx, shape.cy + floatY, shape.cz, rotX, rotY);
-        const isHighlighted = selectedStage === -1 || selectedStage === sIdx;
-
-        projectedStages.push({ shape, projVerts, centerProj, isHighlighted, sIdx });
-
-        shape.faces.forEach(f => {
-          let avgZ = 0;
-          for (let i = 0; i < f.length; i++) avgZ += projVerts[f[i]].z;
-          avgZ /= f.length;
-
-          // Screen-space signed area for light shading / culling
-          const a = projVerts[f[0]], b = projVerts[f[1]], c = projVerts[f[2]];
-          const cross = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
-          faceDrawList.push({
-            pts: f.map(idx => projVerts[idx]),
-            z: avgZ,
-            front: cross > 0,
-            accent: shape.accent,
-            active: isHighlighted
-          });
+        // Moving code/instruction fragments along the ring
+        orb.tokens.forEach((label, k) => {
+          const ang = (k / orb.tokens.length) * Math.PI * 2 + t * orb.speed + oIdx * 0.9;
+          const lx = Math.cos(ang) * orb.radius;
+          const lz = Math.sin(ang) * orb.radius;
+          const [tx, ty, tz] = rotateVec(lx, 0, lz, orb.tiltX, 0, orb.tiltZ);
+          const [wx, wy, wz] = rotateVec(tx, ty + bobY * 0.4, tz, rotX * 0.55, rotY * 0.35);
+          const p = project3D(wx, wy, wz);
+          const item = { x: p.x, y: p.y, z: p.z, scale: p.scale, label, color: orb.color };
+          if (p.z > 0) backTokens.push(item);
+          else frontTokens.push(item);
         });
       });
 
-      faceDrawList.sort((a, b) => b.z - a.z);
-
-      faceDrawList.forEach(face => {
+      // Draw back halves of orbital rings & back tokens (behind crystal)
+      backOrbitSegs.forEach(s => {
+        ctx.strokeStyle = `rgba(${s.color}, 0.14)`;
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(face.pts[0].x, face.pts[0].y);
-        for (let i = 1; i < face.pts.length; i++) {
-          ctx.lineTo(face.pts[i].x, face.pts[i].y);
+        ctx.moveTo(s.x1, s.y1);
+        ctx.lineTo(s.x2, s.y2);
+        ctx.stroke();
+      });
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      backTokens.sort((a, b) => b.z - a.z).forEach(tok => {
+        const fontSize = Math.max(9, Math.round(10.5 * tok.scale));
+        ctx.font = `500 ${fontSize}px "IBM Plex Mono", monospace`;
+        ctx.fillStyle = `rgba(${tok.color}, 0.34)`;
+        ctx.fillText(tok.label, tok.x, tok.y);
+      });
+
+      // 2. Project crystal & draw back glass facets
+      const projCrystal = crystalVerts.map(v => {
+        const [wx, wy, wz] = rotateVec(v[0], v[1] + bobY, v[2], rotX, rotY);
+        return project3D(wx, wy, wz);
+      });
+
+      const facesPrepared = crystalFaces.map(f => {
+        let zSum = 0;
+        for (let i = 0; i < f.length; i++) zSum += projCrystal[f[i]].z;
+        const a = projCrystal[f[0]], b = projCrystal[f[1]], c = projCrystal[f[2]];
+        const cross = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+        return { f, z: zSum / f.length, front: cross < 0 };
+      });
+      facesPrepared.sort((a, b) => b.z - a.z);
+
+      // Draw back facets first
+      facesPrepared.filter(item => !item.front).forEach(item => {
+        ctx.beginPath();
+        ctx.moveTo(projCrystal[item.f[0]].x, projCrystal[item.f[0]].y);
+        for (let i = 1; i < item.f.length; i++) {
+          ctx.lineTo(projCrystal[item.f[i]].x, projCrystal[item.f[i]].y);
         }
         ctx.closePath();
-
-        const alpha = face.active ? (face.front ? 0.16 : 0.06) : 0.04;
-        ctx.fillStyle = face.accent === 'cyan'
-          ? `rgba(0, 255, 204, ${alpha})`
-          : `rgba(34, 197, 94, ${alpha})`;
+        ctx.fillStyle = 'rgba(16, 40, 28, 0.24)';
         ctx.fill();
       });
 
-      // Draw crisp glowing edges + labels sorted back-to-front
-      projectedStages.sort((a, b) => b.centerProj.z - a.centerProj.z);
-      projectedStages.forEach(({ shape, projVerts, centerProj, isHighlighted }) => {
-        ctx.strokeStyle = shape.accent === 'cyan'
-          ? (isHighlighted ? 'rgba(0, 255, 204, 0.85)' : 'rgba(0, 255, 204, 0.28)')
-          : (isHighlighted ? 'rgba(74, 222, 128, 0.88)' : 'rgba(34, 197, 94, 0.28)');
-        ctx.lineWidth = isHighlighted ? 1.55 : 1;
+      // 3. Draw 3D GrassGreen Logo inside the glass prism
+      const drawLogoLayer = (zLayer, strokePrimary, strokeSecondary, widthScale, alpha) => {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
 
-        shape.edges.forEach(([i0, i1]) => {
-          ctx.beginPath();
-          ctx.moveTo(projVerts[i0].x, projVerts[i0].y);
-          ctx.lineTo(projVerts[i1].x, projVerts[i1].y);
-          ctx.stroke();
+        const pA = blade1.map(pt => {
+          const [wx, wy, wz] = rotateVec(pt[0], pt[1] + bobY, zLayer, rotX, rotY);
+          return project3D(wx, wy, wz);
         });
+        ctx.strokeStyle = strokePrimary;
+        ctx.lineWidth = 5.5 * widthScale;
+        ctx.beginPath();
+        pA.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.stroke();
 
-        // Vertex glow nodes
-        ctx.fillStyle = shape.accent === 'cyan' ? '#00ffcc' : '#4ade80';
-        projVerts.forEach(pv => {
-          ctx.beginPath();
-          ctx.arc(pv.x, pv.y, isHighlighted ? 2.2 : 1.4, 0, Math.PI * 2);
-          ctx.fill();
+        const pB = blade2.map(pt => {
+          const [wx, wy, wz] = rotateVec(pt[0], pt[1] + bobY, zLayer, rotX, rotY);
+          return project3D(wx, wy, wz);
         });
+        ctx.strokeStyle = strokeSecondary;
+        ctx.lineWidth = 4.6 * widthScale;
+        ctx.beginPath();
+        pB.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.stroke();
+        ctx.restore();
+      };
 
-        // Stage crisp floating label
-        const labelY = centerProj.y - 48 * centerProj.scale;
-        ctx.font = '600 11px "JetBrains Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillStyle = isHighlighted ? '#ffffff' : 'rgba(255,255,255,0.45)';
-        ctx.fillText(`${shape.tag} ${shape.label}`, centerProj.x, Math.max(22, labelY));
+      // Extruded depth layers for 3D silhouette
+      drawLogoLayer(-6, '#15803d', '#166534', 1, 0.65);
+      drawLogoLayer(0, '#22c55e', '#4ade80', 1, 0.92);
+      drawLogoLayer(6, '#4ade80', '#00ffcc', 0.9, 0.85);
+
+      // Apex spark inside logo
+      const [sx, sy, sz] = rotateVec(apexSpark[0], apexSpark[1] + bobY, 2, rotX, rotY);
+      const sp = project3D(sx, sy, sz);
+      ctx.fillStyle = 'rgba(0, 255, 204, 0.28)';
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, 9 * sp.scale, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#00ffcc';
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, 4 * sp.scale, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 4. Draw front translucent glass facets & crisp crystal edges
+      facesPrepared.filter(item => item.front).forEach(item => {
+        ctx.beginPath();
+        ctx.moveTo(projCrystal[item.f[0]].x, projCrystal[item.f[0]].y);
+        for (let i = 1; i < item.f.length; i++) {
+          ctx.lineTo(projCrystal[item.f[i]].x, projCrystal[item.f[i]].y);
+        }
+        ctx.closePath();
+        const fresnel = Math.max(0.05, Math.min(0.18, 0.08 + Math.abs(item.z) * 0.0008));
+        ctx.fillStyle = item.f.length === 3
+          ? `rgba(74, 222, 128, ${fresnel})`
+          : `rgba(0, 255, 204, ${fresnel * 0.8})`;
+        ctx.fill();
+      });
+
+      ctx.strokeStyle = 'rgba(74, 222, 128, 0.55)';
+      ctx.lineWidth = 1.15;
+      crystalEdges.forEach(([i0, i1]) => {
+        ctx.beginPath();
+        ctx.moveTo(projCrystal[i0].x, projCrystal[i0].y);
+        ctx.lineTo(projCrystal[i1].x, projCrystal[i1].y);
+        ctx.stroke();
+      });
+
+      // 5. Draw front halves of orbital rings & front instruction tokens (in front of crystal)
+      frontOrbitSegs.forEach(s => {
+        ctx.strokeStyle = `rgba(${s.color}, 0.42)`;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(s.x1, s.y1);
+        ctx.lineTo(s.x2, s.y2);
+        ctx.stroke();
+      });
+
+      frontTokens.sort((a, b) => b.z - a.z).forEach(tok => {
+        const fontSize = Math.max(9.5, Math.round(11.5 * tok.scale));
+        ctx.font = `600 ${fontSize}px "IBM Plex Mono", monospace`;
+        ctx.fillStyle = `rgba(${tok.color}, 0.94)`;
+        ctx.fillText(tok.label, tok.x, tok.y);
       });
     }
 

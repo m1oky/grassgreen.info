@@ -61,7 +61,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -99,9 +99,13 @@
           <span data-i18n-ru>Библиотеки</span>
           <span data-i18n-en>Libraries</span>
         </a>
+        <a href="#history">
+          <span data-i18n-ru>История</span>
+          <span data-i18n-en>History</span>
+        </a>
         <a href="#roadmap">
-          <span data-i18n-ru>Роадмап v4.3</span>
-          <span data-i18n-en>Roadmap v4.3</span>
+          <span data-i18n-ru>Роадмап</span>
+          <span data-i18n-en>Roadmap</span>
         </a>
         <a href="#docs">
           <span data-i18n-ru>Документация</span>
@@ -154,38 +158,33 @@
   <!-- Fullscreen Mobile Navigation Drawer (outside header stacking context) -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-      <div class="mobile-drawer-meta">
-        <span class="mono-addr">0x00</span>
-        <span>NAVIGATION // G&amp;G v4.3.0</span>
-      </div>
-
       <nav class="mobile-drawer-nav">
         <a href="#showcase" class="mobile-nav-item" style="--stagger: 0;">
-          <span class="mobile-nav-idx">01</span>
           <span data-i18n-ru>Синтаксис и код</span>
           <span data-i18n-en>Syntax &amp; Code</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
         <a href="#about" class="mobile-nav-item" style="--stagger: 1;">
-          <span class="mobile-nav-idx">02</span>
           <span data-i18n-ru>О языке и ядре</span>
           <span data-i18n-en>About &amp; Core</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
         <a href="#libraries" class="mobile-nav-item" style="--stagger: 2;">
-          <span class="mobile-nav-idx">03</span>
           <span data-i18n-ru>Библиотеки (25)</span>
           <span data-i18n-en>Libraries (25)</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
-        <a href="#roadmap" class="mobile-nav-item" style="--stagger: 3;">
-          <span class="mobile-nav-idx">04</span>
+        <a href="#history" class="mobile-nav-item" style="--stagger: 3;">
+          <span data-i18n-ru>История</span>
+          <span data-i18n-en>History</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="#roadmap" class="mobile-nav-item" style="--stagger: 4;">
           <span data-i18n-ru>Роадмап v4.3</span>
           <span data-i18n-en>Roadmap v4.3</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
-        <a href="#docs" class="mobile-nav-item" style="--stagger: 4;">
-          <span class="mobile-nav-idx">05</span>
+        <a href="#docs" class="mobile-nav-item" style="--stagger: 5;">
           <span data-i18n-ru>Документация</span>
           <span data-i18n-en>Documentation</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
@@ -229,68 +228,38 @@
   </div>
 
   <!-- ============================================================
-       Hero Section (Asymmetric Engineering Layout + 3D AST Canvas)
+       Hero Section (Clear Systems Language Intro + 3D Crystal)
        ============================================================ -->
   <section class="hero" id="hero">
-    <div class="hero-grid-bg" aria-hidden="true"></div>
     <div class="hero-glow-bg" aria-hidden="true"></div>
 
     <div class="container hero-layout">
-      <!-- Left: Technical Specification, Actions & Compact CLI -->
+      <!-- Left: Clear Pitch, Actions & Compact CLI -->
       <div class="hero-left">
-        <div class="hero-telemetry-bar">
-          <span class="mono-addr">0x00</span>
-          <span class="telemetry-sep">//</span>
-          <span data-i18n-ru>RELEASE v4.3.0 · SELF-HOSTING · RAII · X86_64</span>
-          <span data-i18n-en>RELEASE v4.3.0 · SELF-HOSTING · RAII · X86_64</span>
-        </div>
+        <h1 class="hero-brand-title">GrassGreen</h1>
 
-        <h1 data-i18n-ru>Системный язык и нативный компилятор <span class="hero-accent">x86-64</span></h1>
-        <h1 data-i18n-en>System-Level Language &amp; Native <span class="hero-accent">x86-64</span> Compiler</h1>
+        <p class="hero-tagline" data-i18n-ru>Компилируемый системный язык с привычным C++-синтаксисом</p>
+        <p class="hero-tagline" data-i18n-en>A compiled systems language with familiar C++ syntax</p>
 
         <p class="hero-sub" data-i18n-ru>
-          C++-синтаксис с классами, указателями <code>Type*</code> и детерминированным RAII поверх Direct-Threaded VM, SSE2 JIT и автономной кодогенерации в Win32 PE32+, Linux ELF и загрузочные Bare-Metal ISO.
+          Пишите быстрый нативный код, управляйте памятью напрямую через указатели и собирайте программы под Windows, Linux или голое железо без лишних зависимостей.
         </p>
         <p class="hero-sub" data-i18n-en>
-          C++-inspired syntax with classes, typed pointers <code>Type*</code>, and deterministic RAII running on a Direct-Threaded VM with SSE2 JIT or standalone native codegen for Win32 PE32+, Linux ELF, and Bare-Metal ISO.
+          Write fast native code, manage memory directly with pointers, and build programs for Windows, Linux, or bare metal with zero external dependencies.
         </p>
 
-        <!-- Low-level Spec Strip -->
-        <div class="hero-spec-grid" aria-label="Technical Specifications">
-          <div class="spec-row">
-            <span class="spec-addr">0x00</span>
-            <span class="spec-key">SYNTAX</span>
-            <span class="spec-val">class · final class · static · Type* · new</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-addr">0x01</span>
-            <span class="spec-key">VM_CORE</span>
-            <span class="spec-val">Computed-Goto · NaN-Boxing · SSE2 JIT</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-addr">0x02</span>
-            <span class="spec-key">CODEGEN</span>
-            <span class="spec-val">grg --native · PE32+ .exe · ELF · El Torito ISO</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-addr">0x03</span>
-            <span class="spec-key">SYSTEM</span>
-            <span class="spec-val">!asm! · !keyboard! · !ffi! · !langgen! · ~RAII()</span>
-          </div>
-        </div>
-
         <div class="hero-actions">
-          <a href="https://github.com/m1oky/GrassGreen/releases/download/v4.3.0/GrassGreen-v4.3.0-win64.zip" class="btn-primary" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/m1oky/GrassGreen/releases/download/v4.3.0/GrassGreen-v4.3.0-win64.zip" class="btn-primary spotlight-surface" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            <span data-i18n-ru>Скачать grg (v4.3.0)</span>
-            <span data-i18n-en>Download grg (v4.3.0)</span>
+            <span data-i18n-ru>Установить grg</span>
+            <span data-i18n-en>Install grg</span>
           </a>
 
-          <a href="#docs" class="btn-secondary">
+          <a href="#docs" class="btn-secondary spotlight-surface">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
@@ -300,32 +269,20 @@
           </a>
         </div>
 
-        <!-- Compact Interactive grg Terminal -->
+        <!-- Compact Quick Launch Bar -->
         <div class="terminal-widget">
           <div class="terminal-modes tab-track" role="tablist" aria-label="Terminal Command Presets">
             <span class="tab-indicator" aria-hidden="true"></span>
             <button type="button" class="term-mode-btn active" role="tab" aria-selected="true" data-cmd="grg main.grass">
-              <span data-i18n-ru>VM</span>
-              <span data-i18n-en>VM</span>
+              <span data-i18n-ru>Запуск в VM</span>
+              <span data-i18n-en>Run in VM</span>
             </button>
             <button type="button" class="term-mode-btn" role="tab" aria-selected="false" data-cmd="grg --native main.grass -o app">
-              <span data-i18n-ru>Native x64</span>
-              <span data-i18n-en>Native x64</span>
-            </button>
-            <button type="button" class="term-mode-btn" role="tab" aria-selected="false" data-cmd="grg -emit-exe main.grass -o app">
-              <span data-i18n-ru>PE / ELF</span>
-              <span data-i18n-en>PE / ELF</span>
+              <span data-i18n-ru>Сборка EXE / ELF</span>
+              <span data-i18n-en>Build EXE / ELF</span>
             </button>
             <button type="button" class="term-mode-btn" role="tab" aria-selected="false" data-cmd="grg --iso kernel.grass -o os.iso">
-              <span data-i18n-ru>ISO ядро</span>
-              <span data-i18n-en>Kernel ISO</span>
-            </button>
-            <button type="button" class="term-mode-btn" role="tab" aria-selected="false" data-cmd="grg --kernel --multiboot kernel.grass -o kernel.bin">
-              <span data-i18n-ru>Multiboot</span>
-              <span data-i18n-en>Multiboot</span>
-            </button>
-            <button type="button" class="term-mode-btn" role="tab" aria-selected="false" data-cmd="./install.sh">
-              <span>Linux</span>
+              <span>Bare-Metal ISO</span>
             </button>
           </div>
 
@@ -344,35 +301,10 @@
         </div>
       </div>
 
-      <!-- Right: Interactive 3D AST & Compiler Pipeline Viewport -->
+      <!-- Right: Centered 3D GrassGreen Crystal -->
       <div class="hero-right">
-        <div class="hero-3d-frame" id="hero3dFrame">
-          <div class="hero-3d-header">
-            <div class="hero-3d-title">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>0x00 // AST_PIPELINE_3D</span>
-            </div>
-            <div class="hero-3d-telemetry">
-              <span id="hero3dStageLabel">AST -&gt; VM / X86_64</span>
-              <span class="fps-badge" id="hero3dFps">60 FPS</span>
-            </div>
-          </div>
-
-          <div class="hero-3d-canvas-wrap">
-            <canvas id="hero3dCanvas" aria-label="Interactive 3D AST and GrassGreen Compilation Pipeline"></canvas>
-            <div class="hero-3d-stages" aria-label="Pipeline Stages">
-              <button type="button" class="stage-chip active" data-stage="0">0x00 Source .grass</button>
-              <button type="button" class="stage-chip" data-stage="1">0x01 AST Graph</button>
-              <button type="button" class="stage-chip" data-stage="2">0x02 Bytecode VM</button>
-              <button type="button" class="stage-chip" data-stage="3">0x03 x86-64 Native</button>
-            </div>
-          </div>
-
-          <div class="hero-3d-footer">
-            <span class="mono-dim" data-i18n-ru>Перетащите для вращения · 3D-параллакс</span>
-            <span class="mono-dim" data-i18n-en>Drag to orbit · 3D Parallax</span>
-            <span class="mono-green">NaN-BOXING · SSE2 JIT · PE32+/ELF</span>
-          </div>
+        <div class="hero-stage-clean">
+          <canvas id="hero3dCanvas" aria-label="3D GrassGreen Crystal and Compilation Layers"></canvas>
         </div>
       </div>
     </div>
@@ -384,14 +316,13 @@
   <section class="code-section" id="showcase">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">Interactive Code Showcase</span>
         <h2 data-i18n-ru>Синтаксис нового поколения G&amp;G</h2>
         <h2 data-i18n-en>Next-Generation G&amp;G Syntax</h2>
         <p data-i18n-ru>Классы и `final class`, `static`, типизированные указатели `Type*`, оператор `new`, `char` и прямой потоковый вывод `gout`.</p>
         <p data-i18n-en>Classes &amp; `final class`, `static`, typed pointers `Type*`, `new`, `char` literals, and direct `gout` stream I/O.</p>
       </div>
 
-      <div class="code-window-frame tilt-surface">
+      <div class="code-window-frame tilt-surface spotlight-surface">
         <div class="code-window-top">
           <div class="code-tabs-nav tab-track" role="tablist">
             <span class="tab-indicator" aria-hidden="true"></span>
@@ -485,14 +416,14 @@
     }
 
     <span class="tok-kw">public int</span> <span class="tok-fn">eval</span>() {
-        <span class="tok-kw">if</span> (op == <span class="tok-str">'+'</span>) <span class="tok-kw">return</span> left-&gt;<span class="tok-fn">eval</span>() + right-&gt;<span class="tok-fn">eval</span>();
+        <span class="tok-kw">if</span> (op == <span class="tok-str">'+'</span>) <span class="tok-kw">return</span> left.<span class="tok-fn">eval</span>() + right.<span class="tok-fn">eval</span>();
         <span class="tok-kw">return</span> <span class="tok-num">0</span>;
     }
 }
 
 <span class="tok-kw">int</span> <span class="tok-fn">main</span>() {
     <span class="tok-fn">BinaryExpr</span>* ast = <span class="tok-kw">new</span> <span class="tok-fn">BinaryExpr</span>(<span class="tok-kw">new</span> <span class="tok-fn">NumberExpr</span>(<span class="tok-num">40</span>), <span class="tok-str">'+'</span>, <span class="tok-kw">new</span> <span class="tok-fn">NumberExpr</span>(<span class="tok-num">2</span>));
-    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"AST Eval: "</span> <span class="tok-op">&lt;&lt;</span> ast-&gt;<span class="tok-fn">eval</span>() <span class="tok-op">&lt;&lt;</span> <span class="tok-str">" | Binary Nodes: "</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">BinaryExpr</span>::node_count <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
+    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"AST Eval: "</span> <span class="tok-op">&lt;&lt;</span> ast.<span class="tok-fn">eval</span>() <span class="tok-op">&lt;&lt;</span> <span class="tok-str">" | Binary Nodes: "</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">BinaryExpr</span>::node_count <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre>
             <pre data-i18n-en><code><span class="tok-dir">!GrassGreen!</span>
@@ -521,14 +452,14 @@
     }
 
     <span class="tok-kw">public int</span> <span class="tok-fn">eval</span>() {
-        <span class="tok-kw">if</span> (op == <span class="tok-str">'+'</span>) <span class="tok-kw">return</span> left-&gt;<span class="tok-fn">eval</span>() + right-&gt;<span class="tok-fn">eval</span>();
+        <span class="tok-kw">if</span> (op == <span class="tok-str">'+'</span>) <span class="tok-kw">return</span> left.<span class="tok-fn">eval</span>() + right.<span class="tok-fn">eval</span>();
         <span class="tok-kw">return</span> <span class="tok-num">0</span>;
     }
 }
 
 <span class="tok-kw">int</span> <span class="tok-fn">main</span>() {
     <span class="tok-fn">BinaryExpr</span>* ast = <span class="tok-kw">new</span> <span class="tok-fn">BinaryExpr</span>(<span class="tok-kw">new</span> <span class="tok-fn">NumberExpr</span>(<span class="tok-num">40</span>), <span class="tok-str">'+'</span>, <span class="tok-kw">new</span> <span class="tok-fn">NumberExpr</span>(<span class="tok-num">2</span>));
-    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"AST Eval: "</span> <span class="tok-op">&lt;&lt;</span> ast-&gt;<span class="tok-fn">eval</span>() <span class="tok-op">&lt;&lt;</span> <span class="tok-str">" | Binary Nodes: "</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">BinaryExpr</span>::node_count <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
+    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"AST Eval: "</span> <span class="tok-op">&lt;&lt;</span> ast.<span class="tok-fn">eval</span>() <span class="tok-op">&lt;&lt;</span> <span class="tok-str">" | Binary Nodes: "</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">BinaryExpr</span>::node_count <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre>
           </div>
@@ -736,138 +667,56 @@
   </section>
 
   <!-- ============================================================
-       Key Advantages (Architecture)
+       Why GrassGreen (Rust-style 3-column Architecture Overview)
        ============================================================ -->
   <section class="arch-section" id="about">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">Architecture &amp; Core</span>
-        <h2 data-i18n-ru>Ключевые преимущества ядра</h2>
-        <h2 data-i18n-en>Key Architecture Advantages</h2>
-        <p data-i18n-ru>Спроектирован с нуля для максимальной энергоэффективности, предсказуемого выполнения без пауз GC и глубокого аппаратного доступа.</p>
-        <p data-i18n-en>Designed from scratch for peak throughput, zero-GC pause predictability, and direct bare-metal hardware access.</p>
+        <h2 data-i18n-ru>Почему GrassGreen</h2>
+        <h2 data-i18n-en>Why GrassGreen</h2>
+        <p data-i18n-ru>Системная производительность, полный контроль над памятью и цельный набор инструментов из коробки.</p>
+        <p data-i18n-en>Systems performance, direct memory control, and a cohesive toolchain out of the box.</p>
       </div>
 
-      <div class="arch-grid">
-        <!-- Card 1: Native x86-64, PE32+, Linux ELF & ISO Packer -->
-        <article class="arch-card tilt-surface">
+      <div class="arch-grid arch-grid-three">
+        <!-- 1. Performance -->
+        <article class="arch-card tilt-surface spotlight-surface">
           <div class="arch-card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-              <line x1="8" y1="21" x2="16" y2="21"/>
-              <line x1="12" y1="17" x2="12" y2="21"/>
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
             </svg>
           </div>
-          <h3 data-i18n-ru>Нативный x86-64, Win32 PE, ELF &amp; ISO</h3>
-          <h3 data-i18n-en>Native x86-64, Win32 PE, ELF &amp; ISO</h3>
-          <p data-i18n-ru>Нативная компиляция в машинный код x86-64 (`grg --native`), собирающая автономные PE32+ (.exe), Linux ELF-бинарники и загрузочные образы дисков `.iso` (El Torito No-Emulation) без внешних зависимостей.</p>
-          <p data-i18n-en>Native x86-64 machine code compiler (`grg --native`) producing standalone PE32+ (.exe), Linux ELF binaries, and bootable `.iso` images (El Torito No-Emulation) with zero external dependencies.</p>
-          <div class="arch-card-specs">
-            <span class="spec-badge">--native x86-64</span>
-            <span class="spec-badge">PE32+ &amp; ELF</span>
-            <span class="spec-badge">--iso</span>
-          </div>
+          <h3 data-i18n-ru>Производительность</h3>
+          <h3 data-i18n-en>Performance</h3>
+          <p data-i18n-ru>Компиляция в нативный машинный код x86-64 и быстрая регистровая VM без тяжёлых сборщиков мусора и громоздких рантаймов.</p>
+          <p data-i18n-en>Direct compilation to native x86-64 machine code and a fast register VM without heavy garbage collectors or bloated runtimes.</p>
         </article>
 
-        <!-- Card 2: Embedded Kernel Assembler !asm! -->
-        <article class="arch-card tilt-surface">
+        <!-- 2. Control -->
+        <article class="arch-card tilt-surface spotlight-surface">
+          <div class="arch-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 data-i18n-ru>Контроль</h3>
+          <h3 data-i18n-en>Control</h3>
+          <p data-i18n-ru>Знакомый C++-синтаксис, явные указатели `Type*`, детерминированный RAII, прямой вызов C-библиотек (FFI) и доступ к железу.</p>
+          <p data-i18n-en>Familiar C++ syntax, explicit `Type*` pointers, deterministic RAII, direct C library interop (FFI), and hardware-level access.</p>
+        </article>
+
+        <!-- 3. Tooling -->
+        <article class="arch-card tilt-surface spotlight-surface">
           <div class="arch-card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="16 18 22 12 16 6"/>
               <polyline points="8 6 2 12 8 18"/>
             </svg>
           </div>
-          <h3 data-i18n-ru>Встроенный ассемблер ядра `!asm!`</h3>
-          <h3 data-i18n-en>Embedded Kernel Assembler `!asm!`</h3>
-          <p data-i18n-ru>Прямые ассемблерные вставки `asm { ... }` без NASM/GAS. Полный контроль процессора: системные регистры `CR0`–`CR4`, чтение/запись портов `in`/`out`, флаги `RFLAGS`, счетчик тактов `rdtsc()` и аппаратные прерывания `cli`/`sti`/`hlt`.</p>
-          <p data-i18n-en>Direct inline assembly `asm { ... }` without NASM/GAS. Full CPU control: `CR0`–`CR4` registers, I/O ports `in`/`out`, `RFLAGS`, cycle counter `rdtsc()`, and interrupts `cli`/`sti`/`hlt`.</p>
-          <div class="arch-card-specs">
-            <span class="spec-badge">!asm!</span>
-            <span class="spec-badge">CR0-CR4 &amp; RFLAGS</span>
-            <span class="spec-badge">cli / sti / hlt</span>
-          </div>
-        </article>
-
-        <!-- Card 3: Direct-Threaded VM & JIT -->
-        <article class="arch-card tilt-surface">
-          <div class="arch-card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-            </svg>
-          </div>
-          <h3 data-i18n-ru>Direct-Threaded VM &amp; JIT</h3>
-          <h3 data-i18n-en>Direct-Threaded VM &amp; JIT</h3>
-          <p data-i18n-ru>Прямая диспетчеризация инструкций через Labels-as-Values (`computed goto` / `goto *dispatch_table[op]`). Полное устранение циклов `while(switch)` и накладных расходов ветвления с аппаратным JIT-ускорением горячих циклов x86_64.</p>
-          <p data-i18n-en>Instruction dispatch via Labels-as-Values (`computed goto` table pointers). Completely eliminates `switch` loops and branch overhead, paired with a native x86_64 JIT compiler for critical hot loops.</p>
-          <div class="arch-card-specs">
-            <span class="spec-badge">Computed Goto</span>
-            <span class="spec-badge">x86_64 SSE2 JIT</span>
-            <span class="spec-badge">NaN-Boxing</span>
-          </div>
-        </article>
-
-        <!-- Card 4: Bare-Metal OS & Keyboard Controller -->
-        <article class="arch-card tilt-surface">
-          <div class="arch-card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="4" width="20" height="16" rx="2" ry="2"/>
-              <line x1="6" y1="8" x2="6.01" y2="8"/>
-              <line x1="10" y1="8" x2="10.01" y2="8"/>
-              <line x1="14" y1="8" x2="14.01" y2="8"/>
-              <line x1="18" y1="8" x2="18.01" y2="8"/>
-              <line x1="6" y1="12" x2="6.01" y2="12"/>
-              <line x1="10" y1="12" x2="10.01" y2="12"/>
-              <line x1="14" y1="12" x2="14.01" y2="12"/>
-              <line x1="18" y1="12" x2="18.01" y2="12"/>
-              <line x1="7" y1="16" x2="17" y2="16"/>
-            </svg>
-          </div>
-          <h3 data-i18n-ru>Bare-Metal OS &amp; !keyboard!</h3>
-          <h3 data-i18n-en>Bare-Metal OS &amp; !keyboard!</h3>
-          <p data-i18n-ru>Флаги компиляции ядра `--kernel`, `--multiboot`, драйверов `--sys`. Встроенное взаимодействие с контроллером клавиатуры PS/2 (`!keyboard!`), директива `use utf -` с поддержкой русской раскладки ЙЦУКЕН и режим Freestanding.</p>
-          <p data-i18n-en>Kernel compilation flags `--kernel`, `--multiboot`, drivers `--sys`. Integrated PS/2 keyboard controller (`!keyboard!`), `use utf -` directive with Cyrillic layout support, and pure Freestanding mode.</p>
-          <div class="arch-card-specs">
-            <span class="spec-badge">--kernel &amp; --multiboot</span>
-            <span class="spec-badge">!keyboard! PS/2</span>
-            <span class="spec-badge">use utf -</span>
-          </div>
-        </article>
-        <!-- Card 5: Deterministic RAII, Typed Pointers & Universal FFI -->
-        <article class="arch-card tilt-surface">
-          <div class="arch-card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-          </div>
-          <h3 data-i18n-ru>Детерминированный RAII, указатели `T*` и FFI</h3>
-          <h3 data-i18n-en>Deterministic RAII, `T*` Pointers &amp; FFI</h3>
-          <p data-i18n-ru>Автоматическое освобождение ресурсов деструкторами `~StructName()` в порядке LIFO при выходе из области видимости, типизированные указатели (`T*`, `&amp;var`, `ptr-&gt;field`) и вызов любых DLL/.so через `!ffi!`.</p>
-          <p data-i18n-en>Automatic LIFO resource cleanup via `~StructName()` destructors on scope exit, typed pointers (`T*`, `&amp;var`, `ptr-&gt;field`) with safety checks, and native DLL/.so interop via `!ffi!`.</p>
-          <div class="arch-card-specs">
-            <span class="spec-badge">~StructName() RAII</span>
-            <span class="spec-badge">T* Pointers</span>
-            <span class="spec-badge">!ffi!</span>
-          </div>
-        </article>
-
-        <!-- Card 6: Self-Hosting & Language Generator -->
-        <article class="arch-card tilt-surface">
-          <div class="arch-card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <path d="M9 15l2 2 4-4"/>
-            </svg>
-          </div>
-          <h3 data-i18n-ru>Self-Hosting Core &amp; `!langgen!`</h3>
-          <h3 data-i18n-en>Self-Hosting Core &amp; `!langgen!`</h3>
-          <p data-i18n-ru>Бинарный ввод-вывод, аргументы CLI, побитовые операции, глобальные объявления `take`, официальное ключевое слово `void`, пакетный менеджер `gpm` и движок создания языков `!langgen!`.</p>
-          <p data-i18n-en>Binary file I/O, CLI arguments, bitwise ops, global `take` declarations, official `void` keyword, `gpm` package manager, and the `!langgen!` DSL creation engine.</p>
-          <div class="arch-card-specs">
-            <span class="spec-badge">Self-Hosting</span>
-            <span class="spec-badge">!langgen!</span>
-            <span class="spec-badge">gpm</span>
-          </div>
+          <h3 data-i18n-ru>Инструменты</h3>
+          <h3 data-i18n-en>Tooling</h3>
+          <p data-i18n-ru>Единая консольная утилита `grg` для сборки и проверки проекта, 25 встроенных модулей стандартной библиотеки и поддержка Visual Studio.</p>
+          <p data-i18n-en>A unified `grg` CLI for building and checking projects, 25 built-in standard library modules, and Visual Studio integration.</p>
         </article>
       </div>
     </div>
@@ -879,7 +728,6 @@
   <section class="stdlib-section" id="libraries">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">Standard Library</span>
         <h2 data-i18n-ru>Каталог встроенных библиотек</h2>
         <h2 data-i18n-en>Standard Library Catalog</h2>
         <p data-i18n-ru>25 системных библиотек из официальной директории docs/. Нажмите на модуль для просмотра функций и вызовов.</p>
@@ -892,7 +740,7 @@
             <circle cx="11" cy="11" r="8"/>
             <line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
-          <input type="text" id="libSearchInput" class="stdlib-search-input" placeholder="Поиск функций или библиотек (ffi, langgen, hardware, baremetal, sin, window, asm)...">
+          <input type="text" id="libSearchInput" class="stdlib-search-input" placeholder="Поиск библиотек и функций (ffi, langgen, hardware, baremetal, sin, window, asm)..." data-placeholder-ru="Поиск библиотек и функций (ffi, langgen, hardware, baremetal, sin, window, asm)..." data-placeholder-en="Search modules & functions (ffi, langgen, hardware, baremetal, sin, window, asm)...">
         </div>
         <div class="stdlib-count-pill">
           <span data-i18n-ru>Модулей: <span class="lib-visible-count" id="libVisibleCount">25</span> / 25</span>
@@ -1951,19 +1799,146 @@
   </section>
 
   <!-- ============================================================
+       History Section (Architecture Chronicle + Live GitHub Commits)
+       ============================================================ -->
+  <section class="history-section" id="history">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n-ru>История развития GrassGreen</h2>
+        <h2 data-i18n-en>History &amp; Evolution of GrassGreen</h2>
+        <p data-i18n-ru>Эволюция языка от первых версий до нативного компилятора x86-64, полного ООП и живой ленты коммитов ветки main.</p>
+        <p data-i18n-en>Language evolution from early core versions to native x86-64 compilation, full OOP, and live commits from the main branch.</p>
+      </div>
+
+      <!-- History View Mode Tabs -->
+      <div class="history-tabs-bar tab-track" role="tablist" aria-label="History View Tabs">
+        <span class="tab-indicator" aria-hidden="true"></span>
+        <button type="button" class="history-tab-btn active" data-history-tab="all" role="tab" aria-selected="true">
+          <span data-i18n-ru>Хроника и коммиты</span>
+          <span data-i18n-en>Chronicle &amp; Commits</span>
+        </button>
+        <button type="button" class="history-tab-btn" data-history-tab="chronicle" role="tab" aria-selected="false">
+          <span data-i18n-ru>Хроника архитектуры</span>
+          <span data-i18n-en>Architecture Chronicle</span>
+        </button>
+        <button type="button" class="history-tab-btn" data-history-tab="commits" role="tab" aria-selected="false">
+          <span data-i18n-ru>Живые коммиты main</span>
+          <span data-i18n-en>Live Commits (main)</span>
+        </button>
+      </div>
+
+      <div class="history-stage" id="historyStage">
+        <!-- Part A: 3D Architecture Chronicle -->
+        <div class="history-part active" id="historyChroniclePane">
+          <div class="history-part-head">
+            <h3 data-i18n-ru>Хроника архитектуры GrassGreen</h3>
+            <h3 data-i18n-en>GrassGreen Architecture Chronicle</h3>
+          </div>
+
+          <div class="history-chronicle-grid">
+            <!-- Stage 1: v1.0 - v2.0 -->
+            <article class="history-milestone-card tilt-surface" style="--card-index: 0;">
+              <div class="milestone-ver">v1.0 – v2.0</div>
+              <h4 data-i18n-ru>Ядро языка и модульная система</h4>
+              <h4 data-i18n-en>Core Language &amp; Module System</h4>
+              <p data-i18n-ru>Создание языка GrassGreen автором m1oky, директивы модулей <code>!GrassGreen!</code>, потоковый ввод-вывод <code>gout</code> / <code>gin</code>, вывод типов <code>take</code>, базовые функции и управляющие конструкции.</p>
+              <p data-i18n-en>Creation of GrassGreen by m1oky, <code>!GrassGreen!</code> module directives, <code>gout</code> / <code>gin</code> stream I/O, <code>take</code> type inference, core functions, and control flow.</p>
+            </article>
+
+            <!-- Stage 2: v3.0 -->
+            <article class="history-milestone-card tilt-surface" style="--card-index: 1;">
+              <div class="milestone-ver">v3.0</div>
+              <h4 data-i18n-ru>Регистровая VM и системная библиотека</h4>
+              <h4 data-i18n-en>Register VM &amp; System Library</h4>
+              <p data-i18n-ru>Переход на собственную байткод-машину (<code>grassvm.dll</code>), система импорта <code>!module!</code>, выпуск базовых модулей стандартной библиотеки (<code>!fsys!</code>, <code>!sys!</code>, <code>!memory!</code>, <code>!2DGraphics!</code>, <code>!audio!</code>, <code>!GrassNet!</code>).</p>
+              <p data-i18n-en>Migration to a custom bytecode machine (<code>grassvm.dll</code>), <code>!module!</code> import system, and core standard library release (<code>!fsys!</code>, <code>!sys!</code>, <code>!memory!</code>, <code>!2DGraphics!</code>, <code>!audio!</code>, <code>!GrassNet!</code>).</p>
+            </article>
+
+            <!-- Stage 3: v4.0 -->
+            <article class="history-milestone-card tilt-surface" style="--card-index: 2;">
+              <div class="milestone-ver">v4.0</div>
+              <h4 data-i18n-ru>Нативный компилятор x86-64, Self-Hosting и Bare-Metal</h4>
+              <h4 data-i18n-en>Native x86-64 Compiler, Self-Hosting &amp; Bare-Metal</h4>
+              <p data-i18n-ru>Запуск нативного бэкенда <code>GrassNativeCompiler</code> (<code>grg.exe build -r</code> / <code>grassc.exe --native</code>), прямая кодогенерация Win32 <code>PE32+</code> (<code>.exe</code>) и <code>Linux ELF</code>, сборка загрузочных <code>Bare-Metal ISO</code> образов (<code>El Torito</code> / <code>Multiboot</code>, <code>!baremetal!</code>, <code>!hardware!</code>, <code>!keyboard!</code>), SSE2 JIT, NaN-Boxing, детерминированный RAII (<code>~Type()</code>), универсальный FFI (<code>!ffi!</code>) и генератор грамматик (<code>!langgen!</code>).</p>
+              <p data-i18n-en>Launch of <code>GrassNativeCompiler</code> (<code>grg.exe build -r</code> / <code>grassc.exe --native</code>), direct Win32 <code>PE32+</code> (<code>.exe</code>) and <code>Linux ELF</code> codegen, bootable <code>Bare-Metal ISO</code> images (<code>El Torito</code> / <code>Multiboot</code>, <code>!baremetal!</code>, <code>!hardware!</code>, <code>!keyboard!</code>), SSE2 JIT, NaN-Boxing, deterministic RAII (<code>~Type()</code>), universal FFI (<code>!ffi!</code>), and grammar engine (<code>!langgen!</code>).</p>
+            </article>
+
+            <!-- Stage 4: v4.3 - v4.4 -->
+            <article class="history-milestone-card tilt-surface" style="--card-index: 3;">
+              <div class="milestone-ver">v4.3 – v4.4</div>
+              <h4 data-i18n-ru>Полноценное ООП, указатели и интеграция с Visual Studio</h4>
+              <h4 data-i18n-en>Full OOP, Typed Pointers &amp; Visual Studio Integration</h4>
+              <p data-i18n-ru>Классы и наследование (<code>class</code>, <code>final class</code>, <code>static</code>), строчные и блочные модификаторы (<code>public:</code>/<code>private:</code>/<code>protected:</code>), типизированные указатели (<code>Type*</code>), самоссылающиеся поля (<code>Expression* left, right;</code>), оператор <code>new</code>, символьный тип <code>char</code> и литералы <code>'+'</code>, многофайловый анализ в расширении <code>GrassGreen-VS</code> и полный паритет VM и Native.</p>
+              <p data-i18n-en>Classes and inheritance (<code>class</code>, <code>final class</code>, <code>static</code>), inline &amp; block access specifiers (<code>public:</code>/<code>private:</code>/<code>protected:</code>), typed pointers (<code>Type*</code>), self-referential fields (<code>Expression* left, right;</code>), <code>new</code> operator, <code>char</code> type &amp; <code>'+'</code> literals, multi-file analysis in <code>GrassGreen-VS</code>, and full VM/Native parity.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Part B: Live Commits Feed from m1oky/GrassGreen (main) -->
+        <div class="history-part active" id="historyCommitsPane">
+          <div class="history-commits-toolbar">
+            <div class="history-part-head">
+              <h3 data-i18n-ru>Лента коммитов ветки main</h3>
+              <h3 data-i18n-en>Live Commits Feed (main)</h3>
+              <span class="commits-source-pill" id="commitsSourceLabel">m1oky/GrassGreen</span>
+              <span class="commits-count-pill" id="commitsTotalCount">89</span>
+            </div>
+
+            <div class="commits-controls-row">
+              <div class="commit-search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="commitSearchInput" class="commit-search-input" placeholder="Поиск по коммитам или SHA..." data-placeholder-ru="Поиск по коммитам или SHA..." data-placeholder-en="Filter commits by message or SHA...">
+              </div>
+
+              <div class="commit-filter-bar tab-track" role="tablist" aria-label="Commit Subsystem Filter">
+                <span class="tab-indicator" aria-hidden="true"></span>
+                <button type="button" class="commit-filter-btn active" data-commit-tag="all" role="tab" aria-selected="true">
+                  <span data-i18n-ru>Все</span>
+                  <span data-i18n-en>All</span>
+                </button>
+                <button type="button" class="commit-filter-btn" data-commit-tag="Compiler" role="tab" aria-selected="false">Compiler</button>
+                <button type="button" class="commit-filter-btn" data-commit-tag="VM" role="tab" aria-selected="false">VM</button>
+                <button type="button" class="commit-filter-btn" data-commit-tag="Native x86" role="tab" aria-selected="false">Native x86</button>
+                <button type="button" class="commit-filter-btn" data-commit-tag="Stdlib" role="tab" aria-selected="false">Stdlib</button>
+                <button type="button" class="commit-filter-btn" data-commit-tag="VS Ext" role="tab" aria-selected="false">VS Ext</button>
+                <button type="button" class="commit-filter-btn" data-commit-tag="Docs" role="tab" aria-selected="false">Docs</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="commits-grid" id="commitsFeedGrid" aria-live="polite"></div>
+
+          <div class="commits-pagination" id="commitsPagination">
+            <button type="button" class="btn-secondary spotlight-surface" id="commitsLoadMoreBtn">
+              <span data-i18n-ru>Показать ещё</span>
+              <span data-i18n-en>Show more</span>
+            </button>
+            <button type="button" class="btn-secondary spotlight-surface" id="commitsShowAllBtn">
+              <span data-i18n-ru>Развернуть все</span>
+              <span data-i18n-en>Show all</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
        Roadmap v4.0 -> v4.3 (The Evolution to Release v4.3.0)
        ============================================================ -->
   <section class="roadmap-section" id="roadmap">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">The Evolution &amp; v4.3.0</span>
         <h2 data-i18n-ru>Дорожная карта ядра: от v4.0 к релизу v4.3.0</h2>
         <h2 data-i18n-en>Core Roadmap: v4.0 Evolution to v4.3.0 Release</h2>
         <p data-i18n-ru>Ключевые вехи эволюции языка GrassGreen: архитектура ядра v4.0, векторный GUI v4.1, Bare-Metal OS v4.2 и Self-Hosting + RAII + Universal FFI в релизе v4.3.0.</p>
         <p data-i18n-en>Key evolution milestones of GrassGreen: v4.0 core architecture, v4.1 VD+ GUI, v4.2 Bare-Metal OS, and v4.3.0 Self-Hosting, RAII &amp; Universal FFI release.</p>
       </div>
 
-      <div class="roadmap-filter-bar tab-track" role="tablist" aria-label="Roadmap Category Filter">
+      <div class="roadmap-filters roadmap-filter-bar tab-track" role="tablist" aria-label="Roadmap Category Filter">
         <span class="tab-indicator" aria-hidden="true"></span>
         <button type="button" class="roadmap-filter-btn active" data-category="all" role="tab" aria-selected="true">
           <span data-i18n-ru>Все вехи</span>
@@ -2737,7 +2712,6 @@
   <section class="docs-section" id="docs">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">Documentation Hub</span>
         <h2 data-i18n-ru>Официальная документация</h2>
         <h2 data-i18n-en>Official Documentation</h2>
         <p data-i18n-ru>Полные справочные руководства по каждой подсистеме языка в репозитории проекта.</p>
@@ -3021,6 +2995,7 @@
     <span class="toast-msg">Команда скопирована!</span>
   </div>
 
+  <script src="js/commits-history.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

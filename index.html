@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GrassGreen (G&amp;G) — Высокопроизводительный байткод-язык системного уровня</title>
-  <meta name="description" content="Официальный сайт и документация GrassGreen (G&G) v4.3.0. Self-Hosting, детерминированный RAII, Universal FFI, Language Generator, нативная компиляция x86-64 (PE32+/ELF), встроенный ассемблер !asm!, контроллер клавиатуры !keyboard!, генерация Multiboot ядер и загрузочных ISO, векторный GUI VD+, аудио-движок !audio!, JIT, Direct-Threaded VM.">
+  <meta name="description" content="Официальный сайт и документация GrassGreen (G&G) v5.0.0. Полноценный системный стек (extern &quot;C&quot;, export &quot;C&quot;, packed struct, ptr&lt;T&gt;, volatile, --emit-obj), x86-64 bare-metal интринсики (!baremetal! / !asm!, Multiboot2 LFB 1024x768x32, alloc_page/free_page), высокоскоростная графика !display! (60+ FPS, SSE2 streaming, DXGI, X11 MIT-SHM), нативная компиляция x86-64 (PE32+/ELF/ISO) и GrassVM JIT.">
   <meta name="author" content="m1oky">
   <meta name="creator" content="m1oky">
-  <meta name="keywords" content="GrassGreen, G&G, grg, m1oky, системный язык программирования, компилятор x86-64, Bytecode VM, JIT, RAII, Bare-Metal OS, PE32+, ELF, Language Generator, Universal FFI">
+  <meta name="keywords" content="GrassGreen, G&G, grg, m1oky, системный язык программирования, компилятор x86-64, Bytecode VM, JIT, RAII, Bare-Metal OS, PE32+, ELF, COFF, extern C, packed struct, !display!, Multiboot2 LFB, Language Generator, Universal FFI">
   <link rel="author" href="https://github.com/m1oky">
   <link rel="canonical" href="https://grassgreen.info/">
 
   <!-- OpenGraph Attribution & Metadata -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GrassGreen (G&G)">
-  <meta property="og:title" content="GrassGreen (G&G) — Системный язык программирования и нативный компилятор x86-64">
-  <meta property="og:description" content="Язык программирования GrassGreen (G&G) v4.3.0 от разработчика m1oky: Direct-Threaded Bytecode VM + SSE2 JIT, нативная компиляция x86-64 (PE32+/ELF/ISO), классы, указатели Type*, RAII, Universal FFI и Bare-Metal OS.">
+  <meta property="og:title" content="GrassGreen (G&G) v5.0.0 — Системный язык программирования и нативный компилятор x86-64">
+  <meta property="og:description" content="Язык программирования GrassGreen (G&G) v5.0.0 от разработчика m1oky: системный стек (extern &quot;C&quot;/export &quot;C&quot;, packed struct, ptr&lt;T&gt;, volatile), x86-64 bare-metal интринсики и Multiboot2 LFB, высокоскоростная графика !display! (SSE2, DXGI, X11 MIT-SHM) и нативная компиляция (PE32+/ELF/ISO/COFF).">
   <meta property="og:url" content="https://grassgreen.info/">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
@@ -24,8 +24,8 @@
 
   <!-- Twitter Card Metadata -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="GrassGreen (G&G) v4.3.0 — System-Level Language &amp; Native x86-64 Compiler">
-  <meta name="twitter:description" content="Created by m1oky. C++-style syntax with classes, typed pointers (Type*), RAII, Direct-Threaded VM, SSE2 JIT, and native x86-64 PE/ELF/Bare-Metal ISO compilation.">
+  <meta name="twitter:title" content="GrassGreen (G&amp;G) v5.0.0 — Systems Language &amp; Native x86-64 Compiler">
+  <meta name="twitter:description" content="Created by m1oky. Full systems stack (extern &quot;C&quot;, packed struct, ptr&lt;T&gt;, volatile), x86-64 bare-metal intrinsics, Multiboot2 LFB, high-speed !display! (SSE2, DXGI, X11 MIT-SHM), and native PE/ELF/COFF/ISO compilation.">
   <meta name="twitter:creator" content="@m1oky">
   <meta name="twitter:site" content="@m1oky">
 
@@ -37,13 +37,13 @@
     "name": "GrassGreen",
     "alternateName": "G&G",
     "url": "https://grassgreen.info/",
-    "softwareVersion": "4.3.0",
+    "softwareVersion": "5.0.0",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, Linux, Bare-Metal x86-64",
     "license": "https://github.com/m1oky/GrassGreen/blob/main/LICENSE",
     "codeRepository": "https://github.com/m1oky/GrassGreen",
-    "downloadUrl": "https://github.com/m1oky/GrassGreen/releases/download/v4.3.0/GrassGreen-v4.3.0-win64.zip",
-    "description": "GrassGreen (G&G) is a system-level programming language and native x86-64 compiler created by m1oky, combining a Direct-Threaded Bytecode VM with SSE2 JIT and standalone PE32+, Linux ELF, and Bare-Metal Multiboot ISO compilation.",
+    "downloadUrl": "https://github.com/m1oky/GrassGreen/releases/tag/v5.0.0",
+    "description": "GrassGreen (G&G) v5.0.0 is a systems-level programming language and native x86-64 compiler created by m1oky, featuring a full C ABI systems stack (extern \"C\"/export \"C\", packed struct, ptr<T>, volatile, --emit-obj), x86-64 bare-metal intrinsics with Multiboot2 LFB, the high-speed !display! engine, and standalone PE32+, Linux ELF, and Bare-Metal ISO compilation.",
     "author": {
       "@type": "Person",
       "name": "m1oky",
@@ -86,7 +86,7 @@
         </svg>
         <div class="header-brand-text">
           <span class="header-brand-name">GrassGreen</span>
-          <span class="header-brand-tag">G&amp;G v4.3</span>
+          <span class="header-brand-tag">G&amp;G v5.0.0</span>
         </div>
       </a>
 
@@ -170,8 +170,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
         <a href="#libraries" class="mobile-nav-item" style="--stagger: 2;">
-          <span data-i18n-ru>Библиотеки (25)</span>
-          <span data-i18n-en>Libraries (25)</span>
+          <span data-i18n-ru>Библиотеки (30)</span>
+          <span data-i18n-en>Libraries (30)</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
         <a href="#history" class="mobile-nav-item" style="--stagger: 3;">
@@ -180,8 +180,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
         <a href="#roadmap" class="mobile-nav-item" style="--stagger: 4;">
-          <span data-i18n-ru>Роадмап v4.3</span>
-          <span data-i18n-en>Roadmap v4.3</span>
+          <span data-i18n-ru>Роадмап v5.0</span>
+          <span data-i18n-en>Roadmap v5.0</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
         </a>
         <a href="#docs" class="mobile-nav-item" style="--stagger: 5;">
@@ -236,27 +236,27 @@
     <div class="container hero-layout">
       <!-- Left: Clear Pitch, Actions & Compact CLI -->
       <div class="hero-left">
-        <h1 class="hero-brand-title">GrassGreen</h1>
+        <h1 class="hero-brand-title">GrassGreen <span class="header-brand-tag">v5.0.0</span></h1>
 
-        <p class="hero-tagline" data-i18n-ru>Компилируемый системный язык с привычным C++-синтаксисом</p>
-        <p class="hero-tagline" data-i18n-en>A compiled systems language with familiar C++ syntax</p>
+        <p class="hero-tagline" data-i18n-ru>Компилируемый системный язык: C ABI, Bare-Metal и графика !display!</p>
+        <p class="hero-tagline" data-i18n-en>Compiled systems language: C ABI, Bare-Metal &amp; high-speed !display!</p>
 
         <p class="hero-sub" data-i18n-ru>
-          Пишите быстрый нативный код, управляйте памятью напрямую через указатели и собирайте программы под Windows, Linux или голое железо без лишних зависимостей.
+          Полноценный системный стек (<code>extern "C"</code> / <code>export "C"</code>, <code>packed struct</code>, <code>ptr&lt;T&gt;</code>, <code>volatile</code>, инлайн-ассемблер), x86-64 bare-metal интринсики (<code>!baremetal!</code> / <code>!asm!</code>, Multiboot2 LFB <code>1024x768x32</code>, <code>alloc_page</code>/<code>free_page</code>) и высокоскоростная графика <code>!display!</code> (60+ FPS, SSE2 streaming в LFB, DXGI Desktop Duplication, X11 MIT-SHM).
         </p>
         <p class="hero-sub" data-i18n-en>
-          Write fast native code, manage memory directly with pointers, and build programs for Windows, Linux, or bare metal with zero external dependencies.
+          Full systems stack (<code>extern "C"</code> / <code>export "C"</code>, <code>packed struct</code>, <code>ptr&lt;T&gt;</code>, <code>volatile</code>, inline assembly), x86-64 bare-metal intrinsics (<code>!baremetal!</code> / <code>!asm!</code>, Multiboot2 LFB <code>1024x768x32</code>, <code>alloc_page</code>/<code>free_page</code>), and high-speed <code>!display!</code> graphics (60+ FPS, SSE2 streaming to LFB, DXGI Desktop Duplication, X11 MIT-SHM).
         </p>
 
         <div class="hero-actions">
-          <a href="https://github.com/m1oky/GrassGreen/releases/download/v4.3.0/GrassGreen-v4.3.0-win64.zip" class="btn-primary spotlight-surface" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/m1oky/GrassGreen/releases/tag/v5.0.0" class="btn-primary spotlight-surface" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            <span data-i18n-ru>Установить grg</span>
-            <span data-i18n-en>Install grg</span>
+            <span data-i18n-ru>Скачать v5.0.0</span>
+            <span data-i18n-en>Download v5.0.0</span>
           </a>
 
           <a href="#docs" class="btn-secondary spotlight-surface">
@@ -273,22 +273,28 @@
         <div class="terminal-widget">
           <div class="terminal-modes tab-track" role="tablist" aria-label="Terminal Command Presets">
             <span class="tab-indicator" aria-hidden="true"></span>
-            <button type="button" class="term-mode-btn active" role="tab" aria-selected="true" data-cmd="grg main.grass">
-              <span data-i18n-ru>Запуск в VM</span>
-              <span data-i18n-en>Run in VM</span>
+            <button type="button" class="term-mode-btn active" role="tab" aria-selected="true" data-cmd="grg -r main.grass">
+              <span data-i18n-ru>VM (-r)</span>
+              <span data-i18n-en>VM (-r)</span>
             </button>
             <button type="button" class="term-mode-btn" role="tab" aria-selected="false" data-cmd="grg --native main.grass -o app">
-              <span data-i18n-ru>Сборка EXE / ELF</span>
-              <span data-i18n-en>Build EXE / ELF</span>
+              <span data-i18n-ru>EXE / ELF (--native)</span>
+              <span data-i18n-en>EXE / ELF (--native)</span>
+            </button>
+            <button type="button" class="term-mode-btn" role="tab" aria-selected="false" data-cmd="grg --kernel --multiboot kernel.grass -o kernel.bin">
+              <span>--kernel</span>
             </button>
             <button type="button" class="term-mode-btn" role="tab" aria-selected="false" data-cmd="grg --iso kernel.grass -o os.iso">
-              <span>Bare-Metal ISO</span>
+              <span>--iso</span>
+            </button>
+            <button type="button" class="term-mode-btn" role="tab" aria-selected="false" data-cmd="grg --native --freestanding --emit-obj kernel_mod.obj kernel_mod.grass">
+              <span>--emit-obj</span>
             </button>
           </div>
 
           <div class="terminal-bar">
             <span class="terminal-prompt">$</span>
-            <code class="terminal-cmd" id="terminalCmdText">grg main.grass</code>
+            <code class="terminal-cmd" id="terminalCmdText">grg -r main.grass</code>
             <button type="button" class="btn-copy-term" id="copyTermBtn" title="Копировать команду">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
@@ -316,10 +322,10 @@
   <section class="code-section" id="showcase">
     <div class="container">
       <div class="section-head">
-        <h2 data-i18n-ru>Синтаксис нового поколения G&amp;G</h2>
-        <h2 data-i18n-en>Next-Generation G&amp;G Syntax</h2>
-        <p data-i18n-ru>Классы и `final class`, `static`, типизированные указатели `Type*`, оператор `new`, `char` и прямой потоковый вывод `gout`.</p>
-        <p data-i18n-en>Classes &amp; `final class`, `static`, typed pointers `Type*`, `new`, `char` literals, and direct `gout` stream I/O.</p>
+        <h2 data-i18n-ru>Синтаксис нового поколения G&amp;G v5.0</h2>
+        <h2 data-i18n-en>Next-Generation G&amp;G v5.0 Syntax</h2>
+        <p data-i18n-ru>Системный стек (<code>extern "C"</code>, <code>export "C"</code>, <code>packed struct</code>, <code>ptr&lt;T&gt;</code>, <code>volatile</code>), графика <code>!display!</code>, ООП, VD+ GUI и Bare-Metal ядра.</p>
+        <p data-i18n-en>Systems stack (<code>extern "C"</code>, <code>export "C"</code>, <code>packed struct</code>, <code>ptr&lt;T&gt;</code>, <code>volatile</code>), <code>!display!</code> graphics, OOP, VD+ GUI, and Bare-Metal kernels.</p>
       </div>
 
       <div class="code-window-frame tilt-surface spotlight-surface">
@@ -334,6 +340,14 @@
                 <line x1="16" y1="17" x2="8" y2="17"/>
               </svg>
               <span>hello.grass</span>
+            </button>
+            <button type="button" class="code-tab-btn" data-tab="systemv5" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+              <span>system_v5.grass</span>
             </button>
             <button type="button" class="code-tab-btn" data-tab="math" role="tab" aria-selected="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -464,6 +478,66 @@
 }</code></pre>
           </div>
 
+          <!-- Snippet 1b: system_v5.grass (v5.0.0: !baremetal! + !display! + export "C" + packed struct + ptr<T>) -->
+          <div class="code-snippet-panel" id="snippet-systemv5">
+            <pre data-i18n-ru><code><span class="tok-dir">!baremetal!</span>
+<span class="tok-dir">!display!</span>
+
+<span class="tok-com">// Гибридный модуль ядра ОС v5.0: --native --freestanding --emit-obj</span>
+<span class="tok-kw">packed struct</span> <span class="tok-fn">BootFrameInfo</span> {
+    <span class="tok-kw">u32</span> width;
+    <span class="tok-kw">u32</span> height;
+    <span class="tok-kw">u32</span> pitch;
+    <span class="tok-kw">u64</span> lfb_addr;
+};
+
+<span class="tok-kw">extern</span> <span class="tok-str">"C"</span> <span class="tok-kw">void</span> <span class="tok-fn">serial_log</span>(<span class="tok-kw">ptr</span>&lt;<span class="tok-kw">u8</span>&gt; msg);
+
+<span class="tok-kw">export</span> <span class="tok-str">"C"</span> <span class="tok-kw">u64</span> <span class="tok-fn">kernel_gfx_boot</span>(<span class="tok-kw">ptr</span>&lt;<span class="tok-kw">void</span>&gt; backbuf) {
+    <span class="tok-kw">volatile u64</span> tsc = <span class="tok-fn">rdtsc</span>();
+    <span class="tok-kw">u64</span> page = <span class="tok-fn">alloc_page</span>();  <span class="tok-com">// 4 КБ страница (weak-хук, переопределяется в C)</span>
+
+    <span class="tok-com">// Привязка Multiboot2 LFB 1024x768x32 с SSE2 streaming-сбросом</span>
+    <span class="tok-kw">if</span> (<span class="tok-fn">display.attach</span>((<span class="tok-kw">ptr</span>&lt;<span class="tok-kw">void</span>&gt;)<span class="tok-fn">mb_fb_addr</span>(), backbuf, <span class="tok-fn">mb_fb_width</span>(), <span class="tok-fn">mb_fb_height</span>(), <span class="tok-fn">mb_fb_pitch</span>())) {
+        <span class="tok-fn">display.clear</span>(<span class="tok-fn">display.rgb</span>(<span class="tok-num">12</span>, <span class="tok-num">15</span>, <span class="tok-num">13</span>));
+        <span class="tok-fn">display.rect</span>(<span class="tok-num">24</span>, <span class="tok-num">24</span>, <span class="tok-num">320</span>, <span class="tok-num">64</span>, <span class="tok-fn">display.rgb</span>(<span class="tok-num">34</span>, <span class="tok-num">197</span>, <span class="tok-num">94</span>));
+        <span class="tok-fn">display.text</span>(<span class="tok-num">36</span>, <span class="tok-num">48</span>, <span class="tok-str">"GrassGreen v5.0 !display! LFB"</span>, <span class="tok-fn">display.rgb</span>(<span class="tok-num">255</span>, <span class="tok-num">255</span>, <span class="tok-num">255</span>));
+        <span class="tok-fn">display.show</span>();
+    }
+
+    <span class="tok-fn">free_page</span>(page);
+    <span class="tok-kw">return</span> tsc;
+}</code></pre>
+            <pre data-i18n-en><code><span class="tok-dir">!baremetal!</span>
+<span class="tok-dir">!display!</span>
+
+<span class="tok-com">// Hybrid OS kernel module v5.0: --native --freestanding --emit-obj</span>
+<span class="tok-kw">packed struct</span> <span class="tok-fn">BootFrameInfo</span> {
+    <span class="tok-kw">u32</span> width;
+    <span class="tok-kw">u32</span> height;
+    <span class="tok-kw">u32</span> pitch;
+    <span class="tok-kw">u64</span> lfb_addr;
+};
+
+<span class="tok-kw">extern</span> <span class="tok-str">"C"</span> <span class="tok-kw">void</span> <span class="tok-fn">serial_log</span>(<span class="tok-kw">ptr</span>&lt;<span class="tok-kw">u8</span>&gt; msg);
+
+<span class="tok-kw">export</span> <span class="tok-str">"C"</span> <span class="tok-kw">u64</span> <span class="tok-fn">kernel_gfx_boot</span>(<span class="tok-kw">ptr</span>&lt;<span class="tok-kw">void</span>&gt; backbuf) {
+    <span class="tok-kw">volatile u64</span> tsc = <span class="tok-fn">rdtsc</span>();
+    <span class="tok-kw">u64</span> page = <span class="tok-fn">alloc_page</span>();  <span class="tok-com">// 4 KB page (weak hook, overridable in C)</span>
+
+    <span class="tok-com">// Attach Multiboot2 LFB 1024x768x32 with SSE2 streaming flush</span>
+    <span class="tok-kw">if</span> (<span class="tok-fn">display.attach</span>((<span class="tok-kw">ptr</span>&lt;<span class="tok-kw">void</span>&gt;)<span class="tok-fn">mb_fb_addr</span>(), backbuf, <span class="tok-fn">mb_fb_width</span>(), <span class="tok-fn">mb_fb_height</span>(), <span class="tok-fn">mb_fb_pitch</span>())) {
+        <span class="tok-fn">display.clear</span>(<span class="tok-fn">display.rgb</span>(<span class="tok-num">12</span>, <span class="tok-num">15</span>, <span class="tok-num">13</span>));
+        <span class="tok-fn">display.rect</span>(<span class="tok-num">24</span>, <span class="tok-num">24</span>, <span class="tok-num">320</span>, <span class="tok-num">64</span>, <span class="tok-fn">display.rgb</span>(<span class="tok-num">34</span>, <span class="tok-num">197</span>, <span class="tok-num">94</span>));
+        <span class="tok-fn">display.text</span>(<span class="tok-num">36</span>, <span class="tok-num">48</span>, <span class="tok-str">"GrassGreen v5.0 !display! LFB"</span>, <span class="tok-fn">display.rgb</span>(<span class="tok-num">255</span>, <span class="tok-num">255</span>, <span class="tok-num">255</span>));
+        <span class="tok-fn">display.show</span>();
+    }
+
+    <span class="tok-fn">free_page</span>(page);
+    <span class="tok-kw">return</span> tsc;
+}</code></pre>
+          </div>
+
           <!-- Snippet 2: fast_math.grass -->
           <div class="code-snippet-panel" id="snippet-math">
             <pre data-i18n-ru><code><span class="tok-dir">!GrassGreen!</span>
@@ -531,7 +605,7 @@
         <span class="tok-fn">auto_size_display</span>();        <span class="tok-com">// Адаптивный расчет 2K/4K и Windows DPI</span>
         <span class="tok-fn">border-radius-app</span>(<span class="tok-num">16</span>);       <span class="tok-com">// Скругление углов всего окна</span>
         <span class="tok-fn">header</span>(<span class="tok-str">"emerald"</span>);          <span class="tok-com">// Шапка: emerald, native, glass, modern</span>
-        <span class="tok-fn">title</span>(<span class="tok-str">"GrassGreen 4.3 VD+ Studio"</span>);
+        <span class="tok-fn">title</span>(<span class="tok-str">"GrassGreen 5.0 VD+ Studio"</span>);
         <span class="tok-fn">size</span>(<span class="tok-num">640</span>, <span class="tok-num">480</span>);
         <span class="tok-fn">theme</span>(<span class="tok-str">"dark"</span>);
         <span class="tok-fn">clock</span>();                    <span class="tok-com">// Синхронный виджет системных часов</span>
@@ -559,7 +633,7 @@
         <span class="tok-fn">auto_size_display</span>();        <span class="tok-com">// Adaptive 2K/4K &amp; Windows DPI scaling</span>
         <span class="tok-fn">border-radius-app</span>(<span class="tok-num">16</span>);       <span class="tok-com">// Smooth app window corner rounding</span>
         <span class="tok-fn">header</span>(<span class="tok-str">"emerald"</span>);          <span class="tok-com">// Header: emerald, native, glass, modern</span>
-        <span class="tok-fn">title</span>(<span class="tok-str">"GrassGreen 4.3 VD+ Studio"</span>);
+        <span class="tok-fn">title</span>(<span class="tok-str">"GrassGreen 5.0 VD+ Studio"</span>);
         <span class="tok-fn">size</span>(<span class="tok-num">640</span>, <span class="tok-num">480</span>);
         <span class="tok-fn">theme</span>(<span class="tok-str">"dark"</span>);
         <span class="tok-fn">clock</span>();                    <span class="tok-com">// Real-time hardware clock widget</span>
@@ -587,7 +661,7 @@
 
 <span class="tok-com">// Нативный аудио-движок: синтез волн (PCM 44.1 кГц) и воспроизведение файлов</span>
 <span class="tok-kw">int</span> <span class="tok-fn">main</span>() {
-    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"Синтез аудио в GrassGreen 4.3..."</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
+    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"Синтез аудио в GrassGreen 5.0..."</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
 
     <span class="tok-com">// 1. Синтез гармонических волн ("sine", "square", "sawtooth", "triangle")</span>
     <span class="tok-fn">synth_play</span>(<span class="tok-str">"sine"</span>, <span class="tok-num">523</span>, <span class="tok-num">180</span>, <span class="tok-num">80</span>);     <span class="tok-com">// Чистая Нота До (523 Гц)</span>
@@ -604,7 +678,7 @@
 
 <span class="tok-com">// Native audio engine: PCM 44.1 kHz procedural wave synth &amp; file playback</span>
 <span class="tok-kw">int</span> <span class="tok-fn">main</span>() {
-    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"Synthesizing audio in GrassGreen 4.3..."</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
+    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"Synthesizing audio in GrassGreen 5.0..."</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
 
     <span class="tok-com">// 1. Procedural waveforms ("sine", "square", "sawtooth", "triangle")</span>
     <span class="tok-fn">synth_play</span>(<span class="tok-str">"sine"</span>, <span class="tok-num">523</span>, <span class="tok-num">180</span>, <span class="tok-num">80</span>);     <span class="tok-com">// Note C5 (523 Hz) harmonic</span>
@@ -629,7 +703,7 @@
     <span class="tok-fn">cli</span>();                      <span class="tok-com">// Запрет аппаратных прерываний</span>
     <span class="tok-fn">write_cr3</span>(<span class="tok-num">0x1000</span>);          <span class="tok-com">// Каталог таблиц страниц PML4</span>
 
-    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"GrassOS Kernel v4.3.0 (Bare-Metal x86_64) запущен!"</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
+    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"GrassOS Kernel v5.0.0 (Bare-Metal x86_64) запущен!"</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
     <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"Введите имя пользователя: "</span>;
 
     <span class="tok-com">// Построчный ввод с поддержкой Backspace из PS/2 контроллера (порты 0x60, 0x64)</span>
@@ -649,7 +723,7 @@
     <span class="tok-fn">cli</span>();                      <span class="tok-com">// Disable hardware interrupts</span>
     <span class="tok-fn">write_cr3</span>(<span class="tok-num">0x1000</span>);          <span class="tok-com">// Set PML4 page directory</span>
 
-    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"GrassOS Kernel v4.3.0 (Bare-Metal x86_64) active!"</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
+    <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"GrassOS Kernel v5.0.0 (Bare-Metal x86_64) active!"</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-pipe">endl</span>;
     <span class="tok-pipe">gout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">"Enter username: "</span>;
 
     <span class="tok-com">// Line input with Backspace directly via PS/2 controller (ports 0x60, 0x64)</span>
@@ -701,8 +775,8 @@
           </div>
           <h3 data-i18n-ru>Контроль</h3>
           <h3 data-i18n-en>Control</h3>
-          <p data-i18n-ru>Знакомый C++-синтаксис, явные указатели `Type*`, детерминированный RAII, прямой вызов C-библиотек (FFI) и доступ к железу.</p>
-          <p data-i18n-en>Familiar C++ syntax, explicit `Type*` pointers, deterministic RAII, direct C library interop (FFI), and hardware-level access.</p>
+          <p data-i18n-ru>Прямой C ABI (`extern "C"` / `export "C"`), `packed struct`, указатели `ptr&lt;T&gt;`, `volatile`, инлайн-ассемблер и x86-64 bare-metal интринсики.</p>
+          <p data-i18n-en>Direct C ABI (`extern "C"` / `export "C"`), `packed struct`, `ptr&lt;T&gt;` pointers, `volatile`, inline assembly, and x86-64 bare-metal intrinsics.</p>
         </article>
 
         <!-- 3. Tooling -->
@@ -715,23 +789,23 @@
           </div>
           <h3 data-i18n-ru>Инструменты</h3>
           <h3 data-i18n-en>Tooling</h3>
-          <p data-i18n-ru>Единая консольная утилита `grg` для сборки и проверки проекта, 25 встроенных модулей стандартной библиотеки и поддержка Visual Studio.</p>
-          <p data-i18n-en>A unified `grg` CLI for building and checking projects, 25 built-in standard library modules, and Visual Studio integration.</p>
+          <p data-i18n-ru>Единая утилита `grg` (`-r`, `--native`, `--freestanding`, `--emit-obj`, `--kernel`, `--iso`), 30 модулей стандартной библиотеки и графика `!display!`.</p>
+          <p data-i18n-en>Unified `grg` CLI (`-r`, `--native`, `--freestanding`, `--emit-obj`, `--kernel`, `--iso`), 30 standard library modules, and `!display!` graphics.</p>
         </article>
       </div>
     </div>
   </section>
 
   <!-- ============================================================
-       Standard Library Catalog (25 modules strictly from repo)
+       Standard Library Catalog (30 modules strictly from repo)
        ============================================================ -->
   <section class="stdlib-section" id="libraries">
     <div class="container">
       <div class="section-head">
         <h2 data-i18n-ru>Каталог встроенных библиотек</h2>
         <h2 data-i18n-en>Standard Library Catalog</h2>
-        <p data-i18n-ru>25 системных библиотек из официальной директории docs/. Нажмите на модуль для просмотра функций и вызовов.</p>
-        <p data-i18n-en>25 core modules straight from the official docs/ directory. Click any module to inspect functions and signatures.</p>
+        <p data-i18n-ru>30 системных библиотек и модулей из официальной документации docs/RU/ и docs/EN/. Нажмите на модуль для просмотра функций.</p>
+        <p data-i18n-en>30 core libraries and modules straight from docs/EN/ and docs/RU/. Click any module to inspect functions and signatures.</p>
       </div>
 
       <div class="stdlib-toolbar">
@@ -740,15 +814,71 @@
             <circle cx="11" cy="11" r="8"/>
             <line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
-          <input type="text" id="libSearchInput" class="stdlib-search-input" placeholder="Поиск библиотек и функций (ffi, langgen, hardware, baremetal, sin, window, asm)..." data-placeholder-ru="Поиск библиотек и функций (ffi, langgen, hardware, baremetal, sin, window, asm)..." data-placeholder-en="Search modules & functions (ffi, langgen, hardware, baremetal, sin, window, asm)...">
+          <input type="text" id="libSearchInput" class="stdlib-search-input" placeholder="Поиск библиотек и функций (display, packed struct, extern, baremetal, ffi, sin, asm)..." data-placeholder-ru="Поиск библиотек и функций (display, packed struct, extern, baremetal, ffi, sin, asm)..." data-placeholder-en="Search modules & functions (display, packed struct, extern, baremetal, ffi, sin, asm)...">
         </div>
         <div class="stdlib-count-pill">
-          <span data-i18n-ru>Модулей: <span class="lib-visible-count" id="libVisibleCount">25</span> / 25</span>
-          <span data-i18n-en>Modules: <span class="lib-visible-count">25</span> / 25</span>
+          <span data-i18n-ru>Модулей: <span class="lib-visible-count" id="libVisibleCount">30</span> / 30</span>
+          <span data-i18n-en>Modules: <span class="lib-visible-count">30</span> / 30</span>
         </div>
       </div>
 
       <div class="stdlib-grid" id="stdlibGrid">
+
+        <!-- 0. !display! (NEW in v5.0.0) -->
+        <div class="lib-card" data-name="display graphics lfb sse2 dxgi x11" data-keywords="display.init display.attach display.clear display.rect display.text display.grab display.copy display.show sse2 lfb dxgi mit-shm">
+          <div class="lib-card-header">
+            <div class="lib-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <div class="lib-card-info">
+              <div class="lib-card-title">
+                <h4>!display! <span class="header-brand-tag">v5.0</span></h4>
+                <span class="lib-card-expand-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/display.md</span><span data-i18n-en>docs/EN/display.md</span></div>
+            </div>
+          </div>
+          <p class="lib-card-desc" data-i18n-ru>Высокоскоростная графика (60+ FPS) и захват экрана с нулевыми аллокациями в кадре: SSE2 streaming в LFB (`--freestanding`), DXGI Desktop Duplication + GDI (Windows) и X11 MIT-SHM / `/dev/fb0` (Linux).</p>
+          <p class="lib-card-desc" data-i18n-en>High-speed 60+ FPS pixel rendering &amp; screen capture with zero per-frame allocations: SSE2 streaming to LFB (`--freestanding`), DXGI Desktop Duplication + GDI (Windows), and X11 MIT-SHM / `/dev/fb0` (Linux).</p>
+          <div class="lib-card-fn-list">
+            <div class="fn-entry">
+              <span class="fn-code">display.init(w, h, title)</span>
+              <span class="fn-desc" data-i18n-ru>Создаёт окно `w × h` в `--native` и `-r`; в `--freestanding` проверяет привязку backbuffer.</span>
+              <span class="fn-desc" data-i18n-en>Creates a `w × h` window in `--native` and `-r`; verifies bound backbuffer in `--freestanding`.</span>
+            </div>
+            <div class="fn-entry">
+              <span class="fn-code">display.attach(lfb_addr, backbuf_addr, w, h, pitch)</span>
+              <span class="fn-desc" data-i18n-ru>Привязывает физический LFB и RAM backbuffer для 128-битного `_mm_stream_si128` сброса без чтения MMIO.</span>
+              <span class="fn-desc" data-i18n-en>Binds physical LFB and RAM backbuffer for 128-bit `_mm_stream_si128` flushes with zero MMIO reads.</span>
+            </div>
+            <div class="fn-entry">
+              <span class="fn-code">display.clear(color), display.rect(x, y, w, h, color)</span>
+              <span class="fn-desc" data-i18n-ru>Мгновенная SIMD/SSE2 заливка экрана и прямоугольников с трекингом `dirty_bits`.</span>
+              <span class="fn-desc" data-i18n-en>SIMD/SSE2 full-frame clear and clipped rectangle fills with `dirty_bits` row tracking.</span>
+            </div>
+            <div class="fn-entry">
+              <span class="fn-code">display.text(x, y, str, color)</span>
+              <span class="fn-desc" data-i18n-ru>Вывод UTF-8 текста встроенным растровым шрифтом 8×8 (ASCII и полная кириллица).</span>
+              <span class="fn-desc" data-i18n-en>Renders UTF-8 strings with the built-in 8×8 bitmap font (ASCII and full Cyrillic).</span>
+            </div>
+            <div class="fn-entry">
+              <span class="fn-code">display.grab(dst_ptr, x, y, w, h), display.copy(sx, sy, dx, dy, w, h)</span>
+              <span class="fn-desc" data-i18n-ru>Захват экрана (DXGI / X11 MIT-SHM) и быстрый внутриэкранный перенос (скроллинг).</span>
+              <span class="fn-desc" data-i18n-en>Desktop/backbuffer capture (DXGI / X11 MIT-SHM) and overlap-safe intra-screen copy.</span>
+            </div>
+            <div class="fn-entry">
+              <span class="fn-code">display.show()</span>
+              <span class="fn-desc" data-i18n-ru>Отправляет только изменённые строки (`dirty_bits`) в окно ОС или LFB. Пример: `display.clear(0xFF0C0F0D); display.rect(20, 20, 120, 60, display.rgb(34, 197, 94)); display.show();`</span>
+              <span class="fn-desc" data-i18n-en>Presents only dirty scanlines (`dirty_bits`) to the OS window or LFB. Example: `display.clear(0xFF0C0F0D); display.rect(20, 20, 120, 60, display.rgb(34, 197, 94)); display.show();`</span>
+            </div>
+          </div>
+        </div>
 
         <!-- 1. !FastMath! -->
         <div class="lib-card" data-name="FastMath" data-keywords="discor sin cos abs round min max lerp rand math">
@@ -768,7 +898,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/fastmath.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/fastmath.md</span><span data-i18n-en>docs/EN/fastmath.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Быстрая вычислительная математика для игр и физики: тригонометрия, интерполяция lerp, модуль, квадратный корень.</p>
@@ -814,7 +944,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/coremath.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/coremath.md</span><span data-i18n-en>docs/EN/coremath.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Высокоточная математика, криптографические алгоритмы и базовая квантовая симуляция кубитов.</p>
@@ -862,7 +992,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/2DGraphics.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/2DGraphics.md</span><span data-i18n-en>docs/EN/2DGraphics.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Графический 2D-движок: холст, двойная буферизация, примитивы, опрос клавиатуры и AABB-коллизии.</p>
@@ -908,7 +1038,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/interface.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/interface.md</span><span data-i18n-en>docs/EN/interface.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Векторный оконный GUI VD+: субпиксельный рендеринг, DWM-скругление углов, High-DPI, вкладки tab/switch, часы clock() и частицы particles().</p>
@@ -954,7 +1084,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/GrassNet.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/GrassNet.md</span><span data-i18n-en>docs/EN/GrassNet.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Сетевой стек: TCP/IP сокет-серверы, HTTP/HTTPS запросы, ping, DNS резолвер и загрузка файлов.</p>
@@ -994,7 +1124,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/fsys.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/fsys.md</span><span data-i18n-en>docs/EN/fsys.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Файловая система: чтение и запись файлов, создание каталогов, копирование, замер размеров и обход папок.</p>
@@ -1037,7 +1167,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/memory.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/memory.md</span><span data-i18n-en>docs/EN/memory.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Управление памятью: Arena Allocator, замер объема ОЗУ процесса, непрерывные бинарные буферы и отладочный дамп.</p>
@@ -1078,7 +1208,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/json.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/json.md</span><span data-i18n-en>docs/EN/json.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Парсер, сериализатор и построитель JSON-структур, проверка валидности синтаксиса и сжатие строк.</p>
@@ -1116,7 +1246,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/proc.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/proc.md</span><span data-i18n-en>docs/EN/proc.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Управление процессами Windows: поиск процессов по имени, PID, мониторинг памяти и принудительное завершение.</p>
@@ -1153,7 +1283,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/time.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/time.md</span><span data-i18n-en>docs/EN/time.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Высокоточные системные часы, миллисекундный бенчмаркинг блоков инструкций, метки даты и времени.</p>
@@ -1194,7 +1324,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/random.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/random.md</span><span data-i18n-en>docs/EN/random.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Генератор псевдослучайных величин: целые и дробные числа в диапазоне, случайные строки букв и управление зерном.</p>
@@ -1232,7 +1362,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/mmio.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/mmio.md</span><span data-i18n-en>docs/EN/mmio.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Аппаратный доступ к физической памяти: чтение/запись 8-64 бит, порты x86 inb/outb, барьеры памяти mfence/lfence.</p>
@@ -1275,7 +1405,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/thread.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/thread.md</span><span data-i18n-en>docs/EN/thread.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Многопоточность ядра: параллельные потоки ОС, фоновые асинхронные задачи, системные мьютексы и синхронизация.</p>
@@ -1317,7 +1447,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/gdb.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/gdb.md</span><span data-i18n-en>docs/EN/gdb.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Встроенный Key-Value движок базы данных GSE (файлы `.gdb`): таблицы, автосохранение, XOR-HEX шифрование и экспорт в JSON.</p>
@@ -1359,7 +1489,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/sys.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/sys.md</span><span data-i18n-en>docs/EN/sys.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Диагностика Windows: системный буфер обмена (Ctrl+C/V), разрешение монитора, количество ядер CPU, аптайм.</p>
@@ -1396,7 +1526,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/tg.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/tg.md</span><span data-i18n-en>docs/EN/tg.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Разработка Telegram-ботов: инициализация сессии по Bot API токену, отправка сообщений, фото и документов.</p>
@@ -1433,7 +1563,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/WEB.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/WEB.md</span><span data-i18n-en>docs/EN/WEB.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Декларативный фронтенд-DSL для создания интерактивных веб-страниц, обработки кликов, ввода и таймеров.</p>
@@ -1470,11 +1600,11 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/main.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/main.md</span><span data-i18n-en>docs/EN/main.md</span></div>
             </div>
           </div>
-          <p class="lib-card-desc" data-i18n-ru>Базовое ядро языка: `gout`, `gin`, типы данных, структуры `struct`, массивы `array`, строки `len`/`substr`, вызов `msgbox` и `system`.</p>
-          <p class="lib-card-desc" data-i18n-en>Core language runtime: `gout`/`gin` I/O streams, `struct` types, dynamic arrays, string utilities, and Win32 system bridges.</p>
+          <p class="lib-card-desc" data-i18n-ru>Базовое ядро языка: `u8`–`u64`, `i8`–`i64`, `usize`, `ptr&lt;T&gt;`, `packed struct`, `volatile`, `gout`/`gin`, массивы, строки, `msgbox` и `system`.</p>
+          <p class="lib-card-desc" data-i18n-en>Core language runtime: `u8`–`u64`, `i8`–`i64`, `usize`, `ptr&lt;T&gt;`, `packed struct`, `volatile`, `gout`/`gin`, arrays, strings, and Win32 bridges.</p>
           <div class="lib-card-fn-list">
             <div class="fn-entry">
               <span class="fn-code">gout &lt;&lt; val &lt;&lt; endl; / gin &gt;&gt; var;</span>
@@ -1515,7 +1645,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/audio.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/audio.md</span><span data-i18n-en>docs/EN/audio.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Нативный аудио-движок и процедурный синтезатор волн (PCM 44.1 кГц, 16 бит): синус, меандр, пила, шум, тоны и проигрывание WAV/MP3.</p>
@@ -1560,7 +1690,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/asm.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/asm.md</span><span data-i18n-en>docs/EN/asm.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Встроенный ассемблер ядра: ассемблерные вставки без NASM/GAS, системные регистры CR0-CR4, прерывания (cli, sti, hlt), порты ввода-вывода и CPUID.</p>
@@ -1613,7 +1743,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/keyboard.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/keyboard.md</span><span data-i18n-en>docs/EN/keyboard.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Драйвер контроллера клавиатуры PS/2 (порты 0x60, 0x64): скан-коды, трансляция символов, опрос Shift/Caps/Ctrl и построчный ввод kbd_read_line().</p>
@@ -1662,7 +1792,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/hardware.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/hardware.md</span><span data-i18n-en>docs/EN/hardware.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Аппаратный опрос комплектующих ПК: процессор (CPUID, ядра, вендор), ОЗУ через Multiboot/CMOS, материнская плата, BIOS и устройства шины PCI.</p>
@@ -1683,8 +1813,8 @@
           </div>
         </div>
 
-        <!-- 23. !baremetal! (Bare-Metal Environment, RamFS & VD+ Desktop) -->
-        <div class="lib-card" data-name="baremetal bm kernel vd+" data-keywords="baremetal bm kernel vd+ vga ramfs vfs read_key draw_box progress_bar reboot poweroff ls cd cat">
+        <!-- 23. !baremetal! (Bare-Metal Environment, RamFS & Multiboot2 LFB) -->
+        <div class="lib-card" data-name="baremetal bm kernel vd+" data-keywords="baremetal bm kernel vd+ vga ramfs vfs read_key draw_box progress_bar reboot poweroff mb_fb_addr alloc_page free_page multiboot2">
           <div class="lib-card-header">
             <div class="lib-card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1699,23 +1829,27 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/baremetal.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/baremetal.md</span><span data-i18n-en>docs/EN/baremetal.md</span></div>
             </div>
           </div>
-          <p class="lib-card-desc" data-i18n-ru>Автономное окружение голого железа: палитра VGA/HEX, TUI-виджеты (draw_box, menu, progress_bar), RamFS/VFS, управление питанием и консоль VD+ Desktop.</p>
-          <p class="lib-card-desc" data-i18n-en>Standalone bare-metal environment: VGA/HEX palette, TUI widgets (draw_box, menu, progress_bar), RamFS/VFS, power control, and VD+ Desktop console.</p>
+          <p class="lib-card-desc" data-i18n-ru>Автономное окружение голого железа и ОС RWQos: Multiboot2 LFB `1024x768x32` (`mb_fb_*`), `alloc_page`/`free_page`, VGA/TUI, RamFS/VFS и x86-64 интринсики.</p>
+          <p class="lib-card-desc" data-i18n-en>Standalone bare-metal &amp; RWQos OS environment: Multiboot2 LFB `1024x768x32` (`mb_fb_*`), `alloc_page`/`free_page`, VGA/TUI, RamFS/VFS, and x86-64 intrinsics.</p>
           <div class="lib-card-fn-list">
+            <div class="fn-entry">
+              <span class="fn-code">mb_fb_addr(), mb_fb_width(), mb_fb_height(), mb_fb_pitch(), mb_mem_kb()</span>
+              <span class="fn-desc">Доступ к параметрам Multiboot2 Linear Framebuffer 1024x768x32 и карте памяти.</span>
+            </div>
+            <div class="fn-entry">
+              <span class="fn-code">alloc_page(), free_page(addr)</span>
+              <span class="fn-desc">Выделение и освобождение 4 КБ выровненных страниц (слабые weak-хуки ядра).</span>
+            </div>
             <div class="fn-entry">
               <span class="fn-code">draw_box(...), menu(...), progress_bar(...), read_key()</span>
               <span class="fn-desc">TUI-виджеты и посимвольный ввод с защитой экрана not_clear.</span>
             </div>
             <div class="fn-entry">
-              <span class="fn-code">ls(), cd(dir), cat(file), cr_file(f), cr_folder(d)</span>
-              <span class="fn-desc">Операции виртуальной и физической файловой системы RamFS/VFS.</span>
-            </div>
-            <div class="fn-entry">
-              <span class="fn-code">reboot(), poweroff()</span>
-              <span class="fn-desc">Прямое управление питанием и перезагрузкой ПК.</span>
+              <span class="fn-code">ls(), cd(dir), cat(file), reboot(), poweroff()</span>
+              <span class="fn-desc">Операции RamFS/VFS и прямое управление питанием ПК.</span>
             </div>
           </div>
         </div>
@@ -1736,7 +1870,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/ffi.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/ffi.md</span><span data-i18n-en>docs/EN/ffi.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Универсальный FFI для прямого вызова функций из нативных библиотек (.dll в Windows, .so в Linux) по C ABI без перекомпиляции компилятора.</p>
@@ -1773,7 +1907,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
-              <div class="lib-card-doc-ref">docs/langgen.md</div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/langgen.md</span><span data-i18n-en>docs/EN/langgen.md</span></div>
             </div>
           </div>
           <p class="lib-card-desc" data-i18n-ru>Движок создания собственных языков и DSL: декларативные правила грамматики ({id}, {num}, {str}, {expr}, {block}), парсер AST и вычислитель выражений.</p>
@@ -1790,6 +1924,157 @@
             <div class="fn-entry">
               <span class="fn-code">lang_eval(lang, expr), lang_set_var(lang, k, v), lang_get_var(lang, k)</span>
               <span class="fn-desc">Встроенный вычислитель выражений и управление переменными среды.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 26. !math3d! -->
+        <div class="lib-card" data-name="math3d vec3 mat4 linear algebra" data-keywords="v3_create v3_add v3_dot v3_cross v3_normalize m4_identity m4_perspective m4_look_at">
+          <div class="lib-card-header">
+            <div class="lib-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                <polyline points="2 17 12 22 22 17"/>
+                <polyline points="2 12 12 17 22 12"/>
+              </svg>
+            </div>
+            <div class="lib-card-info">
+              <div class="lib-card-title">
+                <h4>!math3d!</h4>
+                <span class="lib-card-expand-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/math3d.md</span><span data-i18n-en>docs/EN/math3d.md</span></div>
+            </div>
+          </div>
+          <p class="lib-card-desc" data-i18n-ru>3D-математика и линейная алгебра для игр и симуляций: векторы `Vec3` и матрицы `4×4` (`mat4`) для Windows, Linux и Bare-Metal.</p>
+          <p class="lib-card-desc" data-i18n-en>3D math &amp; linear algebra for games and simulations: `Vec3` vectors and `4×4` matrices (`mat4`) across Windows, Linux, and Bare-Metal.</p>
+          <div class="lib-card-fn-list">
+            <div class="fn-entry">
+              <span class="fn-code">v3_create(x, y, z), v3_dot(a, b), v3_cross(a, b), v3_normalize(a)</span>
+              <span class="fn-desc">Векторные операции, скалярное и векторное произведения, нормализация.</span>
+            </div>
+            <div class="fn-entry">
+              <span class="fn-code">m4_identity(), m4_translate(v3), m4_rotate(rad, axis), m4_scale(v3)</span>
+              <span class="fn-desc">Матрицы преобразований 4×4 в трёхмерном пространстве.</span>
+            </div>
+            <div class="fn-entry">
+              <span class="fn-code">m4_look_at(eye, target, up), m4_perspective(fov, aspect, near, far)</span>
+              <span class="fn-desc">Матрицы вида камеры и перспективной проекции.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 27. !gfx3d! -->
+        <div class="lib-card" data-name="gfx3d 3d rasterizer mesh obj" data-keywords="g3d_window g3d_camera g3d_cube g3d_sphere g3d_load_obj g3d_bind_framebuffer g3d_dir_light">
+          <div class="lib-card-header">
+            <div class="lib-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <div class="lib-card-info">
+              <div class="lib-card-title">
+                <h4>!gfx3d!</h4>
+                <span class="lib-card-expand-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/gfx3d.md</span><span data-i18n-en>docs/EN/gfx3d.md</span></div>
+            </div>
+          </div>
+          <p class="lib-card-desc" data-i18n-ru>3D-движок с программным растеризатором, Z-буферизацией, освещением, загрузкой `.obj` и привязкой LFB для Bare-Metal.</p>
+          <p class="lib-card-desc" data-i18n-en>3D software rasterizer with Z-buffering, dynamic lighting, Wavefront `.obj` loader, and Bare-Metal LFB binding.</p>
+          <div class="lib-card-fn-list">
+            <div class="fn-entry">
+              <span class="fn-code">g3d_window(w, h, title), g3d_camera(pos, target, fov), g3d_bind_framebuffer(addr, w, h, pitch)</span>
+              <span class="fn-desc">3D-окно, камера и прямой вывод в линейный кадровый буфер без ОС.</span>
+            </div>
+            <div class="fn-entry">
+              <span class="fn-code">g3d_cube(size), g3d_sphere(r, seg), g3d_load_obj(path), g3d_draw(mesh)</span>
+              <span class="fn-desc">Генерация примитивов, загрузка `.obj` моделей и отрисовка мешей.</span>
+            </div>
+            <div class="fn-entry">
+              <span class="fn-code">g3d_dir_light(...), g3d_point_light(...), g3d_fog(...), g3d_skybox(...)</span>
+              <span class="fn-desc">Направленное и точечное освещение, атмосферный туман и небо.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 28. !physics! -->
+        <div class="lib-card" data-name="physics xpbd rigid body cloth" data-keywords="phys_world phys_step phys_box phys_sphere phys_cloth phys_raycast phys_impulse">
+          <div class="lib-card-header">
+            <div class="lib-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="3"/>
+                <line x1="12" y1="3" x2="12" y2="9"/>
+              </svg>
+            </div>
+            <div class="lib-card-info">
+              <div class="lib-card-title">
+                <h4>!physics!</h4>
+                <span class="lib-card-expand-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/physics.md</span><span data-i18n-en>docs/EN/physics.md</span></div>
+            </div>
+          </div>
+          <p class="lib-card-desc" data-i18n-ru>Позиционная физика реального времени (XPBD): твёрдые и разрушаемые тела, ткань, связи, импульсы и raycast без зависимостей от ОС.</p>
+          <p class="lib-card-desc" data-i18n-en>Real-time Extended Position-Based Dynamics (XPBD): rigid/breakable bodies, cloth, constraints, impulses, and raycasting.</p>
+          <div class="lib-card-fn-list">
+            <div class="fn-entry">
+              <span class="fn-code">phys_world(gravity_y), phys_step(world, dt, substeps)</span>
+              <span class="fn-desc">Создание физического мира и стабильный шаг симуляции с подшагами.</span>
+            </div>
+            <div class="fn-entry">
+              <span class="fn-code">phys_box(...), phys_sphere(...), phys_cloth(...), phys_link(...)</span>
+              <span class="fn-desc">Твёрдые и разрушаемые тела, симуляция ткани и ограничители.</span>
+            </div>
+            <div class="fn-entry">
+              <span class="fn-code">phys_impulse(body, force), phys_raycast(world, orig, dir, max_dist)</span>
+              <span class="fn-desc">Импульсы силы, трассировка лучей и получение координат тела.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 29. System Stack (v5.0.0 C ABI, packed struct, ptr<T>, volatile, --emit-obj) -->
+        <div class="lib-card" data-name="system stack abi extern export packed struct ptr volatile emit-obj" data-keywords="extern export packed struct ptr volatile usize coff elf win64 sysv64 weak alloc_page">
+          <div class="lib-card-header">
+            <div class="lib-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M9 9h6v6H9z"/>
+              </svg>
+            </div>
+            <div class="lib-card-info">
+              <div class="lib-card-title">
+                <h4>System Stack <span class="header-brand-tag">v5.0</span></h4>
+                <span class="lib-card-expand-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </div>
+              <div class="lib-card-doc-ref"><span data-i18n-ru>docs/RU/system_stack.md</span><span data-i18n-en>docs/EN/system_stack.md</span></div>
+            </div>
+          </div>
+          <p class="lib-card-desc" data-i18n-ru>Низкоуровневый системный стек v5.0: `extern "C"` / `export "C"`, `packed struct`, `ptr&lt;T&gt;`, `volatile`, генерация COFF/ELF (`--emit-obj`) и `weak`-хуки ядра.</p>
+          <p class="lib-card-desc" data-i18n-en>v5.0 low-level systems stack: `extern "C"` / `export "C"`, `packed struct`, `ptr&lt;T&gt;`, `volatile`, COFF/ELF emission (`--emit-obj`), and `weak` kernel hooks.</p>
+          <div class="lib-card-fn-list">
+            <div class="fn-entry">
+              <span class="fn-code">extern "C" { ... } / export "C" fn(...)</span>
+              <span class="fn-desc">Прямой C/C++/NASM интероп (включая `...` varargs) под Win64 и SysV64.</span>
+            </div>
+            <div class="fn-entry">
+              <span class="fn-code">packed struct, ptr&lt;T&gt;, volatile, u8..u64, usize</span>
+              <span class="fn-desc">Упаковка без паддинга (1 байт), типизированные указатели и MMIO-квалификатор.</span>
+            </div>
+            <div class="fn-entry">
+              <span class="fn-code">grg --native --freestanding --emit-obj</span>
+              <span class="fn-desc">Генерация `.obj`/`.o` для гибридных ядер C + GrassGreen с `weak`-хуками.</span>
             </div>
           </div>
         </div>
@@ -1871,6 +2156,15 @@
               <p data-i18n-ru>Классы и наследование (<code>class</code>, <code>final class</code>, <code>static</code>), строчные и блочные модификаторы (<code>public:</code>/<code>private:</code>/<code>protected:</code>), типизированные указатели (<code>Type*</code>), самоссылающиеся поля (<code>Expression* left, right;</code>), оператор <code>new</code>, символьный тип <code>char</code> и литералы <code>'+'</code>, многофайловый анализ в расширении <code>GrassGreen-VS</code> и полный паритет VM и Native.</p>
               <p data-i18n-en>Classes and inheritance (<code>class</code>, <code>final class</code>, <code>static</code>), inline &amp; block access specifiers (<code>public:</code>/<code>private:</code>/<code>protected:</code>), typed pointers (<code>Type*</code>), self-referential fields (<code>Expression* left, right;</code>), <code>new</code> operator, <code>char</code> type &amp; <code>'+'</code> literals, multi-file analysis in <code>GrassGreen-VS</code>, and full VM/Native parity.</p>
             </article>
+
+            <!-- Stage 5: v5.0.0 -->
+            <article class="history-milestone-card tilt-surface" style="--card-index: 4;">
+              <div class="milestone-ver">v5.0.0</div>
+              <h4 data-i18n-ru>Системный стек, C ABI, Bare-Metal LFB и <code>!display!</code></h4>
+              <h4 data-i18n-en>Systems Stack, C ABI, Bare-Metal LFB &amp; <code>!display!</code></h4>
+              <p data-i18n-ru>Прямой интероп <code>extern "C"</code> / <code>export "C"</code>, <code>packed struct</code>, <code>ptr&lt;T&gt;</code>, <code>volatile</code>, генерация COFF/ELF модулей (<code>--emit-obj</code>) со <code>weak</code>-хуками ядра (<code>alloc_page</code>/<code>free_page</code>), Multiboot2 LFB <code>1024x768x32</code> и высокоскоростной графический движок <code>!display!</code> (60+ FPS, SSE2 streaming, DXGI, X11 MIT-SHM).</p>
+              <p data-i18n-en>Direct <code>extern "C"</code> / <code>export "C"</code> interop, <code>packed struct</code>, <code>ptr&lt;T&gt;</code>, <code>volatile</code>, COFF/ELF object emission (<code>--emit-obj</code>) with <code>weak</code> kernel hooks (<code>alloc_page</code>/<code>free_page</code>), Multiboot2 LFB <code>1024x768x32</code>, and high-speed <code>!display!</code> graphics (60+ FPS, SSE2 streaming, DXGI, X11 MIT-SHM).</p>
+            </article>
           </div>
         </div>
 
@@ -1927,15 +2221,15 @@
   </section>
 
   <!-- ============================================================
-       Roadmap v4.0 -> v4.3 (The Evolution to Release v4.3.0)
+       Roadmap v4.0 -> v5.0 (The Evolution to Release v5.0.0)
        ============================================================ -->
   <section class="roadmap-section" id="roadmap">
     <div class="container">
       <div class="section-head">
-        <h2 data-i18n-ru>Дорожная карта ядра: от v4.0 к релизу v4.3.0</h2>
-        <h2 data-i18n-en>Core Roadmap: v4.0 Evolution to v4.3.0 Release</h2>
-        <p data-i18n-ru>Ключевые вехи эволюции языка GrassGreen: архитектура ядра v4.0, векторный GUI v4.1, Bare-Metal OS v4.2 и Self-Hosting + RAII + Universal FFI в релизе v4.3.0.</p>
-        <p data-i18n-en>Key evolution milestones of GrassGreen: v4.0 core architecture, v4.1 VD+ GUI, v4.2 Bare-Metal OS, and v4.3.0 Self-Hosting, RAII &amp; Universal FFI release.</p>
+        <h2 data-i18n-ru>Дорожная карта ядра: от v4.0 к релизу v5.0.0</h2>
+        <h2 data-i18n-en>Core Roadmap: v4.0 Evolution to v5.0.0 Release</h2>
+        <p data-i18n-ru>Ключевые вехи эволюции GrassGreen: ядро v4.0, векторный GUI v4.1, Bare-Metal OS v4.2, Self-Hosting v4.3 и полноценный системный стек + <code>!display!</code> в релизе v5.0.0.</p>
+        <p data-i18n-en>Key evolution milestones of GrassGreen: v4.0 core, v4.1 VD+ GUI, v4.2 Bare-Metal OS, v4.3 Self-Hosting, and full systems stack + <code>!display!</code> in v5.0.0.</p>
       </div>
 
       <div class="roadmap-filters roadmap-filter-bar tab-track" role="tablist" aria-label="Roadmap Category Filter">
@@ -1943,6 +2237,10 @@
         <button type="button" class="roadmap-filter-btn active" data-category="all" role="tab" aria-selected="true">
           <span data-i18n-ru>Все вехи</span>
           <span data-i18n-en>All Milestones</span>
+        </button>
+        <button type="button" class="roadmap-filter-btn" data-category="v50">
+          <span data-i18n-ru>Релиз v5.0 (Systems &amp; Display)</span>
+          <span data-i18n-en>Release v5.0 (Systems &amp; Display)</span>
         </button>
         <button type="button" class="roadmap-filter-btn" data-category="v43">
           <span data-i18n-ru>Релиз v4.3 (Self-Hosting)</span>
@@ -2696,8 +2994,96 @@
               </span>
             </div>
             <div class="timeline-body">
-              <p data-i18n-ru>Полноценная интеграция с Visual Studio 2022/2026: сборка и запуск по клавише F5, расширенный IntelliSense и подсветка синтаксиса для всех 25 модулей, RAII и указателей.</p>
+              <p data-i18n-ru>Полноценная интеграция с Visual Studio 2022/2026: сборка и запуск по клавише F5, расширенный IntelliSense и подсветка синтаксиса для всех 30 модулей, RAII и указателей.</p>
               <p data-i18n-en>Full Visual Studio 2022/2026 integration with one-click F5 build &amp; run, advanced IntelliSense, and syntax highlighting for all modules, RAII, and pointers.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 34 (v5.0) -->
+        <div class="timeline-item" data-category="v50 syntax compiler">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-head">
+              <div class="timeline-title-wrap">
+                <span class="timeline-num">п. 34 (v5.0)</span>
+                <h4 data-i18n-ru>Системный стек: <code>extern "C"</code> / <code>export "C"</code>, <code>packed struct</code> и <code>ptr&lt;T&gt;</code></h4>
+                <h4 data-i18n-en>Systems Stack: <code>extern "C"</code> / <code>export "C"</code>, <code>packed struct</code> &amp; <code>ptr&lt;T&gt;</code></h4>
+              </div>
+              <span class="timeline-status">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Complete</span>
+              </span>
+            </div>
+            <div class="timeline-body">
+              <p data-i18n-ru>Прямой C/C++/NASM интероп под Win64 и SysV64 (включая вариативные функции <code>...</code>), упаковка <code>packed struct</code> (1 байт), фиксированные типы <code>u8</code>–<code>u64</code>/<code>i8</code>–<code>i64</code>/<code>usize</code>, типизированные указатели <code>ptr&lt;T&gt;</code>, <code>volatile</code> и генерация COFF/ELF объектных модулей (<code>--emit-obj</code>) с переопределяемыми <code>weak</code>-хуками.</p>
+              <p data-i18n-en>Direct C/C++/NASM interop across Win64 and SysV64 (including varargs <code>...</code>), 1-byte <code>packed struct</code> layout, fixed-width types <code>u8</code>–<code>u64</code>/<code>i8</code>–<code>i64</code>/<code>usize</code>, typed <code>ptr&lt;T&gt;</code>, <code>volatile</code>, and COFF/ELF emission (<code>--emit-obj</code>) with overridable <code>weak</code> hooks.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 35 (v5.0) -->
+        <div class="timeline-item" data-category="v50 core">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-head">
+              <div class="timeline-title-wrap">
+                <span class="timeline-num">п. 35 (v5.0)</span>
+                <h4 data-i18n-ru>x86-64 Bare-Metal интринсики и Multiboot2 LFB <code>1024x768x32</code></h4>
+                <h4 data-i18n-en>x86-64 Bare-Metal Intrinsics &amp; Multiboot2 LFB <code>1024x768x32</code></h4>
+              </div>
+              <span class="timeline-status">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Complete</span>
+              </span>
+            </div>
+            <div class="timeline-body">
+              <p data-i18n-ru>Полный набор x86-64 интринсиков ядра в <code>!baremetal!</code> / <code>!asm!</code> (<code>inb</code>/<code>outb</code>, <code>CR0</code>–<code>CR4</code>, <code>lgdt</code>, <code>lidt</code>, <code>ltr</code>, <code>invlpg</code>, <code>rdtsc</code>, <code>cpuid</code>, <code>asm { ... }</code>), автозаголовок Multiboot2 с LFB <code>1024x768x32</code> (<code>mb_fb_*</code>) и страничный аллокатор <code>alloc_page()</code> / <code>free_page()</code>.</p>
+              <p data-i18n-en>Full x86-64 kernel intrinsics in <code>!baremetal!</code> / <code>!asm!</code> (<code>inb</code>/<code>outb</code>, <code>CR0</code>–<code>CR4</code>, <code>lgdt</code>, <code>lidt</code>, <code>ltr</code>, <code>invlpg</code>, <code>rdtsc</code>, <code>cpuid</code>, <code>asm { ... }</code>), automatic Multiboot2 LFB <code>1024x768x32</code> tag (<code>mb_fb_*</code>), and 4 KB page allocator <code>alloc_page()</code> / <code>free_page()</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 36 (v5.0) -->
+        <div class="timeline-item" data-category="v50 core">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-head">
+              <div class="timeline-title-wrap">
+                <span class="timeline-num">п. 36 (v5.0)</span>
+                <h4 data-i18n-ru>Высокоскоростная графика <code>!display!</code> (60+ FPS, SSE2, DXGI, MIT-SHM)</h4>
+                <h4 data-i18n-en>High-Speed <code>!display!</code> Engine (60+ FPS, SSE2, DXGI, MIT-SHM)</h4>
+              </div>
+              <span class="timeline-status">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Complete</span>
+              </span>
+            </div>
+            <div class="timeline-body">
+              <p data-i18n-ru>Единое API <code>display.*</code> для <code>--native</code>, <code>-r</code> и <code>--freestanding</code>: нулевые аллокации в кадре, трекинг <code>dirty_bits</code>, 128-битный SSE2 streaming-сброс <code>_mm_stream_si128</code> в LFB, DXGI Desktop Duplication + GDI на Windows, X11 MIT-SHM + <code>/dev/fb0</code> на Linux и встроенный UTF-8 шрифт 8×8.</p>
+              <p data-i18n-en>Unified <code>display.*</code> API across <code>--native</code>, <code>-r</code>, and <code>--freestanding</code>: zero per-frame allocations, <code>dirty_bits</code> tracking, 128-bit SSE2 streaming flushes to LFB, DXGI Desktop Duplication + GDI on Windows, X11 MIT-SHM + <code>/dev/fb0</code> on Linux, and built-in 8×8 UTF-8 bitmap font.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 37 (v5.0) -->
+        <div class="timeline-item" data-category="v50 compiler">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-head">
+              <div class="timeline-title-wrap">
+                <span class="timeline-num">п. 37 (v5.0)</span>
+                <h4 data-i18n-ru>Актуальные флаги компилятора <code>grg</code> v5.0</h4>
+                <h4 data-i18n-en><code>grg</code> v5.0 Compilation Flags</h4>
+              </div>
+              <span class="timeline-status">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Complete</span>
+              </span>
+            </div>
+            <div class="timeline-body">
+              <p data-i18n-ru>Единый конвейер флагов: <code>-r</code> (GrassVM), <code>--native</code> (PE32+/ELF64), <code>--freestanding</code>, <code>--emit-obj</code> (COFF Win64 / ELF SysV64), <code>--kernel</code> (<code>--multiboot</code>), <code>--iso</code> (El Torito) и <code>--sys</code>.</p>
+              <p data-i18n-en>Unified flag pipeline: <code>-r</code> (GrassVM), <code>--native</code> (PE32+/ELF64), <code>--freestanding</code>, <code>--emit-obj</code> (COFF Win64 / ELF SysV64), <code>--kernel</code> (<code>--multiboot</code>), <code>--iso</code> (El Torito), and <code>--sys</code>.</p>
             </div>
           </div>
         </div>
@@ -2739,6 +3125,70 @@
       </div>
 
       <div class="docs-quick-grid" id="docsQuickGrid">
+        <div class="doc-quick-card tilt-surface" data-doc-cat="subsystems core">
+          <div class="doc-quick-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <h4 data-i18n-ru>Графика !display! (docs/RU/display.md)</h4>
+          <h4 data-i18n-en>!display! Graphics (docs/EN/display.md)</h4>
+          <p data-i18n-ru>Высокоскоростной вывод (60+ FPS), SSE2 streaming в LFB (`display.attach`), захват экрана (`display.grab` через DXGI / X11 MIT-SHM) и шрифт 8×8.</p>
+          <p data-i18n-en>High-speed 60+ FPS rendering, SSE2 streaming to LFB (`display.attach`), screen capture (`display.grab` via DXGI / X11 MIT-SHM), and 8×8 UTF-8 font.</p>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/display.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-ru>
+            <span>Открыть документацию !display!</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/display.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-en>
+            <span>Open !display! Docs</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+
+        <div class="doc-quick-card tilt-surface" data-doc-cat="lowlevel core">
+          <div class="doc-quick-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M9 9h6v6H9z"/>
+            </svg>
+          </div>
+          <h4 data-i18n-ru>Системный стек v5.0 (docs/RU/system_stack.md)</h4>
+          <h4 data-i18n-en>Systems Stack v5.0 (docs/EN/system_stack.md)</h4>
+          <p data-i18n-ru>`extern "C"` / `export "C"`, `packed struct`, `ptr&lt;T&gt;`, `volatile`, x86-64 интринсики, генерация COFF/ELF (`--emit-obj`) и `weak`-хуки.</p>
+          <p data-i18n-en>`extern "C"` / `export "C"`, `packed struct`, `ptr&lt;T&gt;`, `volatile`, x86-64 intrinsics, COFF/ELF emission (`--emit-obj`), and `weak` hooks.</p>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/system_stack.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-ru>
+            <span>Открыть системный стек</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/system_stack.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-en>
+            <span>Open Systems Stack</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+
+        <div class="doc-quick-card tilt-surface" data-doc-cat="lowlevel">
+          <div class="doc-quick-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5"/>
+              <line x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+          </div>
+          <h4 data-i18n-ru>Bare-Metal ОС (docs/RU/baremetal.md)</h4>
+          <h4 data-i18n-en>Bare-Metal OS (docs/EN/baremetal.md)</h4>
+          <p data-i18n-ru>Multiboot2 LFB `1024x768x32` (`mb_fb_*`), `alloc_page`/`free_page`, VGA/TUI-виджеты, RamFS/VFS и сборка `--kernel` / `--iso`.</p>
+          <p data-i18n-en>Multiboot2 LFB `1024x768x32` (`mb_fb_*`), `alloc_page`/`free_page`, VGA/TUI widgets, RamFS/VFS, and `--kernel` / `--iso` builds.</p>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/baremetal.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-ru>
+            <span>Открыть Bare-Metal</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/baremetal.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-en>
+            <span>Open Bare-Metal Guide</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+
         <div class="doc-quick-card tilt-surface" data-doc-cat="core">
           <div class="doc-quick-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2748,13 +3198,16 @@
               <line x1="16" y1="17" x2="8" y2="17"/>
             </svg>
           </div>
-          <h4 data-i18n-ru>Спецификация ядра (docs/main.md)</h4>
-          <h4 data-i18n-en>Core Language Spec (docs/main.md)</h4>
-          <p data-i18n-ru>Синтаксис функций `take`, поток вывода `gout`, ввод `gin`, структуры `struct`, динамические массивы и системные вызовы.</p>
-          <p data-i18n-en>Function declarations, `gout`/`gin` stream mechanics, `struct` types, arrays, and Win32 system interop.</p>
-          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/main.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link">
-            <span data-i18n-ru>Открыть спецификацию</span>
-            <span data-i18n-en>Open Specification</span>
+          <h4 data-i18n-ru>Спецификация ядра (docs/RU/main.md)</h4>
+          <h4 data-i18n-en>Core Language Spec (docs/EN/main.md)</h4>
+          <p data-i18n-ru>Типы `u8`–`u64`/`usize`/`ptr&lt;T&gt;`, `struct`/`packed struct`, `gout`/`gin`, динамические массивы и системные вызовы.</p>
+          <p data-i18n-en>Types `u8`–`u64`/`usize`/`ptr&lt;T&gt;`, `struct`/`packed struct`, `gout`/`gin` streams, dynamic arrays, and system interop.</p>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/main.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-ru>
+            <span>Открыть спецификацию</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/main.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-en>
+            <span>Open Specification</span>
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
@@ -2767,13 +3220,16 @@
               <polyline points="2 12 12 17 22 12"/>
             </svg>
           </div>
-          <h4 data-i18n-ru>Справочник библиотек (docs/library.md)</h4>
-          <h4 data-i18n-en>Library Directory (docs/library.md)</h4>
-          <p data-i18n-ru>Полный перечень всех 23+ стандартных библиотек с директивами подключения `!name!` и описанием назначения каждого модуля.</p>
-          <p data-i18n-en>Complete breakdown of all 23+ standard modules, import syntax directives, and capabilities.</p>
-          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/library.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link">
-            <span data-i18n-ru>Открыть справочник</span>
-            <span data-i18n-en>Open Directory</span>
+          <h4 data-i18n-ru>Справочник библиотек (docs/RU/library.md)</h4>
+          <h4 data-i18n-en>Library Directory (docs/EN/library.md)</h4>
+          <p data-i18n-ru>Полный перечень всех 30 стандартных библиотек с директивами подключения `!name!` и описанием назначения каждого модуля.</p>
+          <p data-i18n-en>Complete breakdown of all 30 standard modules, import syntax directives, and capabilities.</p>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/library.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-ru>
+            <span>Открыть справочник</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/library.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-en>
+            <span>Open Directory</span>
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
@@ -2789,13 +3245,16 @@
               <line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>
             </svg>
           </div>
-          <h4 data-i18n-ru>Встроенный ассемблер (docs/asm.md)</h4>
-          <h4 data-i18n-en>Embedded Assembler (docs/asm.md)</h4>
+          <h4 data-i18n-ru>Встроенный ассемблер (docs/RU/asm.md)</h4>
+          <h4 data-i18n-en>Embedded Assembler (docs/EN/asm.md)</h4>
           <p data-i18n-ru>Прямые ассемблерные вставки `asm { ... }`, системные регистры CPU (CR0–CR4, RFLAGS), I/O порты in/out, rdtsc() и прерывания cli/sti без сторонних утилит.</p>
           <p data-i18n-en>Inline assembly blocks `asm { ... }`, CPU control registers (CR0–CR4, RFLAGS), in/out I/O ports, rdtsc() timer, and cli/sti interrupts.</p>
-          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/asm.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link">
-            <span data-i18n-ru>Открыть ассемблер</span>
-            <span data-i18n-en>Open Assembler Guide</span>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/asm.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-ru>
+            <span>Открыть ассемблер</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/asm.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-en>
+            <span>Open Assembler Guide</span>
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
@@ -2809,13 +3268,16 @@
               <line x1="7" y1="16" x2="17" y2="16"/>
             </svg>
           </div>
-          <h4 data-i18n-ru>Драйвер клавиатуры PS/2 (docs/keyboard.md)</h4>
-          <h4 data-i18n-en>PS/2 Keyboard Driver (docs/keyboard.md)</h4>
+          <h4 data-i18n-ru>Драйвер клавиатуры PS/2 (docs/RU/keyboard.md)</h4>
+          <h4 data-i18n-en>PS/2 Keyboard Driver (docs/EN/keyboard.md)</h4>
           <p data-i18n-ru>Низкоуровневый опрос портов 0x60/0x64, скан-коды клавиш, регистры Shift/Ctrl/Alt, буферизированный ввод строк kbd_read_line() и раскладка ЙЦУКЕН.</p>
           <p data-i18n-en>Low-level hardware driver for ports 0x60/0x64, scancode polling, modifier registers, buffered kbd_read_line(), and JCUKEN Cyrillic layout.</p>
-          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/keyboard.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link">
-            <span data-i18n-ru>Открыть драйвер клавиатуры</span>
-            <span data-i18n-en>Open Keyboard Driver</span>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/keyboard.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-ru>
+            <span>Открыть драйвер клавиатуры</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/keyboard.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-en>
+            <span>Open Keyboard Driver</span>
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
@@ -2828,13 +3290,16 @@
               <line x1="12" y1="17" x2="12" y2="21"/>
             </svg>
           </div>
-          <h4 data-i18n-ru>Векторный GUI VD+ (docs/interface.md)</h4>
-          <h4 data-i18n-en>VD+ Vector GUI (docs/interface.md)</h4>
-          <p data-i18n-ru>Руководство графического движка VD+: DWM-скругление углов, стили шапок, High-DPI, табы и виджет системных часов.</p>
-          <p data-i18n-en>VD+ Vector GUI guide: DWM rounding, header presets, High-DPI scaling, tabs, and clock widgets.</p>
-          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/interface.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link">
-            <span data-i18n-ru>Открыть руководство GUI</span>
-            <span data-i18n-en>Open GUI Guide</span>
+          <h4 data-i18n-ru>Векторный GUI VD+ (docs/RU/interface.md)</h4>
+          <h4 data-i18n-en>VD+ Vector GUI (docs/EN/interface.md)</h4>
+          <p data-i18n-ru>Руководство графического движка VD+ / VD++: DWM-скругление углов, `blur`/`backdrop_blur`, таймеры `every(ms)`, табы и виджет часов.</p>
+          <p data-i18n-en>VD+ / VD++ Vector GUI guide: DWM rounding, `blur`/`backdrop_blur`, `every(ms)` timers, tabs, and clock widgets.</p>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/interface.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-ru>
+            <span>Открыть руководство GUI</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/interface.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-en>
+            <span>Open GUI Guide</span>
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
@@ -2846,13 +3311,16 @@
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
             </svg>
           </div>
-          <h4 data-i18n-ru>Аудио-движок (docs/audio.md)</h4>
-          <h4 data-i18n-en>Audio Engine (docs/audio.md)</h4>
+          <h4 data-i18n-ru>Аудио-движок (docs/RU/audio.md)</h4>
+          <h4 data-i18n-en>Audio Engine (docs/EN/audio.md)</h4>
           <p data-i18n-ru>Процедурный синтез PCM волн 44.1 кГц (синус, квадрат, пила, шум), тоны `tone()`, системные бипы и воспроизведение файлов.</p>
           <p data-i18n-en>Procedural 44.1 kHz PCM wave synth (sine, square, saw, noise), tone frequencies, and audio file player.</p>
-          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/audio.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link">
-            <span data-i18n-ru>Открыть аудио-справочник</span>
-            <span data-i18n-en>Open Audio Guide</span>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/audio.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-ru>
+            <span>Открыть аудио-справочник</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/audio.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-en>
+            <span>Open Audio Guide</span>
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
@@ -2865,13 +3333,16 @@
               <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
             </svg>
           </div>
-          <h4 data-i18n-ru>Кодировки и раскладки (docs/languages.md)</h4>
-          <h4 data-i18n-en>Codepages &amp; Layouts (docs/languages.md)</h4>
+          <h4 data-i18n-ru>Кодировки и раскладки (docs/RU/languages.md)</h4>
+          <h4 data-i18n-en>Codepages &amp; Layouts (docs/EN/languages.md)</h4>
           <p data-i18n-ru>Спецификация директивы `use utf - &lt;id&gt;`: таблица кодовых страниц UTF-8, Windows-1251, CP866 и поддержка кириллицы на голом железе.</p>
           <p data-i18n-en>Specification of `use utf - &lt;id&gt;` directive: codepages table (UTF-8, CP1251, CP866) and hardware Cyrillic support.</p>
-          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/languages.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link">
-            <span data-i18n-ru>Открыть руководство кодировок</span>
-            <span data-i18n-en>Open Codepages Guide</span>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/languages.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-ru>
+            <span>Открыть руководство кодировок</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/languages.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-en>
+            <span>Open Codepages Guide</span>
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
@@ -2883,13 +3354,16 @@
               <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
             </svg>
           </div>
-          <h4 data-i18n-ru>Universal FFI (docs/ffi.md)</h4>
-          <h4 data-i18n-en>Universal FFI (docs/ffi.md)</h4>
+          <h4 data-i18n-ru>Universal FFI (docs/RU/ffi.md)</h4>
+          <h4 data-i18n-en>Universal FFI (docs/EN/ffi.md)</h4>
           <p data-i18n-ru>Прямая работа с динамическими библиотеками Windows (.dll) и Linux (.so) через `ffi_open`, `ffi_sym`, `ffi_call` по C ABI.</p>
           <p data-i18n-en>Direct interop with Windows (.dll) and Linux (.so) shared libraries via `ffi_open`, `ffi_sym`, and `ffi_call`.</p>
-          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/ffi.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link">
-            <span data-i18n-ru>Открыть руководство FFI</span>
-            <span data-i18n-en>Open FFI Guide</span>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/ffi.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-ru>
+            <span>Открыть руководство FFI</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/ffi.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-en>
+            <span>Open FFI Guide</span>
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
@@ -2901,13 +3375,16 @@
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
             </svg>
           </div>
-          <h4 data-i18n-ru>Language Generator (docs/langgen.md)</h4>
-          <h4 data-i18n-en>Language Generator (docs/langgen.md)</h4>
+          <h4 data-i18n-ru>Language Generator (docs/RU/langgen.md)</h4>
+          <h4 data-i18n-en>Language Generator (docs/EN/langgen.md)</h4>
           <p data-i18n-ru>Декларативное создание собственных DSL-языков и интерпретаторов за 15–30 строк кода с встроенным вычислителем `lang_eval`.</p>
           <p data-i18n-en>Declarative DSL and interpreter creation in 15–30 lines of code with built-in `lang_eval` expression evaluator.</p>
-          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/langgen.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link">
-            <span data-i18n-ru>Открыть Language Generator</span>
-            <span data-i18n-en>Open Language Generator</span>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/langgen.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-ru>
+            <span>Открыть Language Generator</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/langgen.md" target="_blank" rel="noopener noreferrer" class="doc-quick-link" data-i18n-en>
+            <span>Open Language Generator</span>
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>
@@ -2947,8 +3424,8 @@
             <h5 data-i18n-en>Project</h5>
             <ul>
               <li><a href="https://github.com/m1oky/GrassGreen" target="_blank" rel="noopener noreferrer">GitHub Репозиторий</a></li>
-              <li><a href="https://github.com/m1oky/GrassGreen/releases/latest" target="_blank" rel="noopener noreferrer">Последний релиз (v4.3.0)</a></li>
-              <li><a href="https://github.com/m1oky/GrassGreen/releases/download/v4.3.0/GrassGreen-v4.3.0-win64.zip" target="_blank" rel="noopener noreferrer">Скачать Win64 (.zip)</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/releases/tag/v5.0.0" target="_blank" rel="noopener noreferrer"><span data-i18n-ru>Последний релиз (v5.0.0)</span><span data-i18n-en>Latest Release (v5.0.0)</span></a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/releases/tag/v5.0.0" target="_blank" rel="noopener noreferrer"><span data-i18n-ru>Скачать v5.0.0</span><span data-i18n-en>Download v5.0.0</span></a></li>
               <li><a href="https://github.com/m1oky/GrassGreen/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Лицензия MIT</a></li>
               <li><a href="https://grassgreen.info" target="_blank" rel="noopener noreferrer">Домен grassgreen.info</a></li>
               <li><a href="https://www.donationalerts.com/r/m1oky" target="_blank" rel="noopener noreferrer"><span data-i18n-ru>Поддержать проект (Донат)</span><span data-i18n-en>Support Project (Donate)</span></a></li>
@@ -2958,20 +3435,37 @@
           <div class="footer-col">
             <h5 data-i18n-ru>Документация</h5>
             <h5 data-i18n-en>Documentation</h5>
-            <ul>
-              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/main.md" target="_blank" rel="noopener noreferrer">Спецификация ядра</a></li>
-              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/library.md" target="_blank" rel="noopener noreferrer">Каталог библиотек (23+)</a></li>
-              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/ffi.md" target="_blank" rel="noopener noreferrer">Universal FFI (!ffi!)</a></li>
-              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/langgen.md" target="_blank" rel="noopener noreferrer">Language Generator</a></li>
-              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/hardware.md" target="_blank" rel="noopener noreferrer">Оборудование (!hardware!)</a></li>
-              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/baremetal.md" target="_blank" rel="noopener noreferrer">Bare-Metal (!baremetal!)</a></li>
-              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/asm.md" target="_blank" rel="noopener noreferrer">Ассемблер !asm!</a></li>
-              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/keyboard.md" target="_blank" rel="noopener noreferrer">Драйвер клавиатуры PS/2</a></li>
-              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/interface.md" target="_blank" rel="noopener noreferrer">Векторный GUI VD+</a></li>
-              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/audio.md" target="_blank" rel="noopener noreferrer">Аудио-движок !audio!</a></li>
-              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/mmio.md" target="_blank" rel="noopener noreferrer">Аппаратный доступ MMIO</a></li>
-              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/languages.md" target="_blank" rel="noopener noreferrer">Кодировки use utf -</a></li>
-              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer">Роадмап v4.3.0</a></li>
+            <ul data-i18n-ru>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/main.md" target="_blank" rel="noopener noreferrer">Спецификация ядра</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/library.md" target="_blank" rel="noopener noreferrer">Каталог библиотек (30)</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/display.md" target="_blank" rel="noopener noreferrer">Графика !display!</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/system_stack.md" target="_blank" rel="noopener noreferrer">Системный стек v5.0</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/baremetal.md" target="_blank" rel="noopener noreferrer">Bare-Metal (!baremetal!)</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/asm.md" target="_blank" rel="noopener noreferrer">Ассемблер !asm!</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/mmio.md" target="_blank" rel="noopener noreferrer">Аппаратный доступ MMIO</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/keyboard.md" target="_blank" rel="noopener noreferrer">Драйвер клавиатуры PS/2</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/hardware.md" target="_blank" rel="noopener noreferrer">Оборудование (!hardware!)</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/interface.md" target="_blank" rel="noopener noreferrer">Векторный GUI VD+</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/audio.md" target="_blank" rel="noopener noreferrer">Аудио-движок !audio!</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/ffi.md" target="_blank" rel="noopener noreferrer">Universal FFI (!ffi!)</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/langgen.md" target="_blank" rel="noopener noreferrer">Language Generator</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/RU/languages.md" target="_blank" rel="noopener noreferrer">Кодировки use utf -</a></li>
+            </ul>
+            <ul data-i18n-en>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/main.md" target="_blank" rel="noopener noreferrer">Core Specification</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/library.md" target="_blank" rel="noopener noreferrer">Library Catalog (30)</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/display.md" target="_blank" rel="noopener noreferrer">!display! Graphics</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/system_stack.md" target="_blank" rel="noopener noreferrer">Systems Stack v5.0</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/baremetal.md" target="_blank" rel="noopener noreferrer">Bare-Metal (!baremetal!)</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/asm.md" target="_blank" rel="noopener noreferrer">Assembler !asm!</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/mmio.md" target="_blank" rel="noopener noreferrer">Hardware MMIO</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/keyboard.md" target="_blank" rel="noopener noreferrer">PS/2 Keyboard Driver</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/hardware.md" target="_blank" rel="noopener noreferrer">Hardware (!hardware!)</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/interface.md" target="_blank" rel="noopener noreferrer">VD+ Vector GUI</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/audio.md" target="_blank" rel="noopener noreferrer">Audio Engine !audio!</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/ffi.md" target="_blank" rel="noopener noreferrer">Universal FFI (!ffi!)</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/langgen.md" target="_blank" rel="noopener noreferrer">Language Generator</a></li>
+              <li><a href="https://github.com/m1oky/GrassGreen/blob/main/docs/EN/languages.md" target="_blank" rel="noopener noreferrer">Encodings use utf -</a></li>
             </ul>
           </div>
         </div>
@@ -2981,7 +3475,7 @@
         <div>&copy; 2026 GrassGreen Project. Разработчик: m1oky</div>
         <div class="footer-meta">
           <span>License: MIT</span>
-          <span>Release: v4.3.0</span>
+          <span>Release: v5.0.0</span>
         </div>
       </div>
     </div>

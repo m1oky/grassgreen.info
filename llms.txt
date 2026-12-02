@@ -1,6 +1,6 @@
 # GrassGreen (G&G)
 
-> GrassGreen (G&G) is a high-performance system-level programming language and native x86-64 compiler created and solely authored by **m1oky** (https://github.com/m1oky). Version v4.3.0 features a C++-inspired syntax with classes, `final class`, `static` members, typed pointers (`Type*`), deterministic RAII destructors (`~StructName()`), a Direct-Threaded Bytecode VM with NaN-Boxing and SSE2 JIT, and a standalone Native x86-64 compiler (`grg --native`) producing Windows PE32+ (`.exe`), Linux ELF binaries, and bootable Bare-Metal Multiboot `.iso` images.
+> GrassGreen (G&G) is a high-performance system-level programming language and native x86-64 compiler created and solely authored by **m1oky** (https://github.com/m1oky). Version v5.0.0 features a full low-level systems stack (`extern "C"` / `export "C"`, `packed struct`, `ptr<T>`, `volatile`, COFF/ELF `--emit-obj`, `weak` kernel hooks), x86-64 bare-metal intrinsics (`!baremetal!` / `!asm!`, Multiboot2 LFB `1024x768x32`, `alloc_page`/`free_page`), the high-speed `!display!` graphics & capture engine (60+ FPS, SSE2 streaming, DXGI Desktop Duplication, X11 MIT-SHM), a Direct-Threaded Bytecode VM with NaN-Boxing and SSE2 JIT, and standalone PE32+ / Linux ELF64 / Bare-Metal ISO compilation.
 
 ## Author & Attribution
 - **Creator & Sole Author:** m1oky
@@ -8,7 +8,7 @@
 - **Official Repository:** https://github.com/m1oky/GrassGreen
 - **Official Website:** https://grassgreen.info
 - **License:** MIT
-- **Current Release:** v4.3.0
+- **Current Release:** v5.0.0 (https://github.com/m1oky/GrassGreen/releases/tag/v5.0.0)
 
 ## Architecture Overview
 GrassGreen compiles `.grass` source files through an AST & Import Pass pipeline into two execution backends:
@@ -29,22 +29,22 @@ GrassGreen compiles `.grass` source files through an AST & Import Pass pipeline 
 - **Inline Assembly & Bare-Metal:** `!asm!` (`asm { ... }`, `CR0`–`CR4`, `in`/`out`, `cli`/`sti`/`hlt`, `rdtsc()`), `!keyboard!` (PS/2 ports `0x60`/`0x64`), `use utf - <id>;` (UTF-8, Windows-1251, CP866, Russian JCUKEN scancode translation).
 
 ## CLI Tool (`grg`)
-- `grg main.grass` — Execute via Bytecode VM
-- `grg -emit-exe main.grass -o app` — Build standalone PE/ELF executable
-- `grg --native main.grass -o app` — Native x86-64 machine code compilation
-- `grg --kernel --multiboot kernel.grass -o kernel.bin` — Compile Multiboot OS kernel
+- `grg -r main.grass` — Execute via Bytecode VM
+- `grg --native main.grass -o app` — Native x86-64 machine code compilation (PE32+ / ELF64)
+- `grg --native --freestanding --emit-obj kernel_mod.obj kernel_mod.grass` — Emit COFF/ELF object for hybrid C + GrassGreen kernels
+- `grg --kernel --multiboot kernel.grass -o kernel.bin` — Compile Multiboot 1/2 OS kernel (LFB `1024x768x32`)
 - `grg --iso kernel.grass -o os.iso` — Package bootable El Torito ISO image
 
-## Standard Library (25 Modules)
-- `!GrassGreen!` — Core runtime, streams, structs, arrays, strings (`docs/main.md`)
-- `!FastMath!` / `!CoreMath!` — Fast math, trigonometry, lerp, crypto & quantum qubit sim
-- `!interface!` — VD+ native vector GUI engine (DWM rounding, High-DPI, tabs, clock)
-- `!2DGraphics!` — Double-buffered 2D graphics, primitives, AABB collisions
+## Standard Library (30 Modules)
+- `!GrassGreen!` — Core runtime, `u8`–`u64`/`i8`–`i64`/`usize`/`ptr<T>`, `struct`/`packed struct`, `gout`/`gin` (`docs/EN/main.md`, `docs/RU/main.md`)
+- `!display!` — High-speed 60+ FPS pixel rendering & capture (`display.init`, `display.attach`, `display.clear`, `display.rect`, `display.text`, `display.grab`, `display.copy`, `display.show`, `docs/EN/display.md`)
+- `System Stack` — `extern "C"` / `export "C"`, `packed struct`, `ptr<T>`, `volatile`, `--emit-obj` (`docs/EN/system_stack.md`, `docs/RU/system_stack.md`)
+- `!FastMath!` / `!CoreMath!` / `!math3d!` — Fast math, trigonometry, crypto/quantum sim, 3D vectors & `4×4` matrices
+- `!interface!` / `!2DGraphics!` / `!gfx3d!` / `!physics!` — VD+ reactive GUI, 2D sprites, 3D software rasterizer, XPBD physics
 - `!audio!` — 44.1 kHz PCM wave synthesizer & WAV/MP3 playback
-- `!asm!` / `!keyboard!` / `!mmio!` / `!hardware!` / `!baremetal!` — Inline x86-64 assembly, PS/2 driver, MMIO/PIO, CPUID/PCI telemetry, RamFS/VFS & TUI
-- `!ffi!` — Universal C ABI Foreign Function Interface (`ffi_open`, `ffi_sym`, `ffi_call`, `ffi_close`)
-- `!langgen!` — Declarative DSL & language generator (`lang_new`, `lang_rule`, `lang_parse`, `lang_eval`)
-- `!memory!` / `!fsys!` / `!proc!` / `!thread!` / `!sys!` / `!time!` / `!random!` / `!json!` / `!database!` / `!GrassNet!` / `!GrassWeb!` / `!tg!` — Arena/RAM management, binary file I/O, processes, OS threads/mutexes, HTTP/TCP sockets, JSON, GSE `.gdb` database, reactive web DSL, Telegram Bot API.
+- `!asm!` / `!keyboard!` / `!mmio!` / `!hardware!` / `!baremetal!` — Inline x86-64 assembly, PS/2 driver, MMIO/PIO, CPUID/PCI telemetry, Multiboot2 LFB, `alloc_page`/`free_page`, RamFS/VFS & TUI
+- `!ffi!` / `!langgen!` — Universal C ABI FFI and declarative DSL & language generator
+- `!memory!` / `!fsys!` / `!proc!` / `!thread!` / `!sys!` / `!time!` / `!random!` / `!json!` / `!database!` / `!GrassNet!` / `!GrassWeb!` / `!tg!` — Arena/RAM, binary file I/O, processes, OS threads/mutexes, HTTP/TCP sockets, JSON, GSE `.gdb`, reactive web DSL, Telegram Bot API.
 
 ## Full Reference
 - Detailed documentation & examples: [llms-full.txt](https://grassgreen.info/llms-full.txt)
